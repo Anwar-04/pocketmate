@@ -1,0 +1,92 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Soft Coral palette */
+    --background: 0 100% 97%; /* #FFF5F5 */
+    --foreground: 215 14% 25%; /* #1F2937 */
+
+    --card: 0 100% 97%;
+    --card-foreground: 215 14% 25%;
+
+    --popover: 0 100% 97%;
+    --popover-foreground: 215 14% 25%;
+
+    --primary: 0 71% 38%; /* #B91C1C */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 24 94% 62%; /* #FB923C */
+    --secondary-foreground: 215 14% 25%;
+
+    --muted: 0 100% 97%;
+    --muted-foreground: 215 14% 25%;
+
+    --accent: 0 71% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 71% 38%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 0 71% 38%;
+
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[hsl(var(--background))] text-slate-100 antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #243041;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Print / PDF Styles for Executive Reports */
+@media print {
+  body {
+    background: var(--background) !important;
+    color: #f8fafc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  @page {
+    margin: 1.2cm;
+    size: A4 portrait;
+  }
+}
+
