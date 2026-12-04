@@ -30,7 +30,7 @@ function LoginForm() {
       try {
         supabase = createClient();
       } catch {
-        const cfgRes = await fetch("/api/auth/config");
+        const cfgRes = await fetch("/api/auth/config", { cache: "no-store" });
         const cfgJson = await cfgRes.json();
         if (!cfgRes.ok || !cfgJson.success) {
           throw new Error(
