@@ -8,7 +8,12 @@ import { getSupabaseConfig } from "./supabase-config";
  */
 export function createServerSupabaseClient() {
   const cookieStore = cookies();
-  const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
+  const { supabaseUrl, supabaseAnonKey, isConfigured } = getSupabaseConfig();
+  if (!isConfigured) {
+    throw new Error(
+      "Supabase authentication is not configured. Please set valid NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY environment variables."
+    );
+  }
 
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {

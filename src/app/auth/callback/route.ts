@@ -19,7 +19,10 @@ export async function GET(request: Request) {
 
   if (code) {
     const cookieStore = cookies();
-    const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
+    const { supabaseUrl, supabaseAnonKey, isConfigured } = getSupabaseConfig();
+    if (!isConfigured) {
+      return NextResponse.redirect(`${redirectBase}/login?error=Supabase authentication is not configured`);
+    }
 
     const cookiesToSetOnResponse: { name: string; value: string; options: CookieOptions }[] = [];
 

@@ -22,6 +22,7 @@ function LoginForm() {
   const passwordInputRef = useRef<HTMLInputElement>(null);
 
   const handleGoogleSignIn = async () => {
+    if (googleLoading || loading) return;
     setGoogleLoading(true);
     setErrorMessage(null);
     try {
@@ -31,6 +32,7 @@ function LoginForm() {
         provider: "google",
         options: {
           redirectTo,
+          skipBrowserRedirect: true,
           queryParams: {
             access_type: "offline",
             prompt: "consent",
@@ -42,9 +44,11 @@ function LoginForm() {
         throw error;
       }
 
-      if (data?.url) {
-        window.location.href = data.url;
+      if (!data?.url) {
+        throw new Error("Could not generate Google sign-in URL.");
       }
+
+      window.location.assign(data.url);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       if (msg.includes("provider is not enabled") || msg.includes("Unsupported provider")) {

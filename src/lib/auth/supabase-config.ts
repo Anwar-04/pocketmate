@@ -4,47 +4,46 @@
  * missing protocols, or template placeholders.
  */
 export function getSupabaseConfig() {
-  const fallbackUrl = "https://bpmrvttzaiqzspmolujg.supabase.co";
-  const fallbackAnonKey = "sb_publishable_4Ugkm_ForpS-BWUcMeV8lg_rr2k9sXQ";
-
   let rawUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
-  // Strip surrounding quotes (double or single)
   rawUrl = rawUrl.replace(/^["']+|["']+$/g, "").trim();
 
-  // If user pasted KEY=VALUE into the Vercel value field
+  // Handle accidental KEY=VALUE paste into hosting env UI
   if (rawUrl.includes("=")) {
-    rawUrl = rawUrl.split("=")[1].trim().replace(/^["']+|["']+$/g, "").trim();
+    rawUrl = rawUrl.split("=").slice(1).join("=").trim().replace(/^["']+|["']+$/g, "").trim();
   }
 
-  // Prepend https:// if protocol is missing
   if (rawUrl && !rawUrl.startsWith("http://") && !rawUrl.startsWith("https://")) {
     rawUrl = "https://" + rawUrl;
   }
 
-  // Remove trailing slashes
   rawUrl = rawUrl.replace(/\/+$/, "");
 
-  // If invalid, placeholder, or empty, fallback
-  let supabaseUrl = fallbackUrl;
-  if (rawUrl && !rawUrl.includes("[") && !rawUrl.includes("]") && rawUrl.includes("supabase.co")) {
+  let supabaseUrl = "";
+  if (rawUrl && !rawUrl.includes("[") && !rawUrl.includes("]")) {
     try {
-      new URL(rawUrl);
-      supabaseUrl = rawUrl;
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        supabaseUrl = rawUrl;
+      }
     } catch {
-      supabaseUrl = fallbackUrl;
+      supabaseUrl = "";
     }
   }
 
   let rawKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim();
   rawKey = rawKey.replace(/^["']+|["']+$/g, "").trim();
   if (rawKey.includes("=")) {
-    rawKey = rawKey.split("=")[1].trim().replace(/^["']+|["']+$/g, "").trim();
+    rawKey = rawKey.split("=").slice(1).join("=").trim().replace(/^["']+|["']+$/g, "").trim();
   }
 
-  let supabaseAnonKey = fallbackAnonKey;
+  let supabaseAnonKey = "";
   if (rawKey && rawKey.length > 20 && !rawKey.includes("...") && !rawKey.includes("[")) {
     supabaseAnonKey = rawKey;
   }
 
-  return { supabaseUrl, supabaseAnonKey };
+  return {
+    supabaseUrl,
+    supabaseAnonKey,
+    isConfigured: Boolean(supabaseUrl && supabaseAnonKey),
+  };
 }
