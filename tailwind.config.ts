@@ -22,22 +22,22 @@ const config: Config = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        // Nordic Slate & Glacier Teal semantic palette
-        nordic: {
-          canvas: "var(--background)",
-          card: "#131922",
-          surface: "#1B2330",
-          border: "#243041",
-          borderMuted: "#1E293B",
-          teal: {
-            DEFAULT: "#0D9488",
-            hover: "#14B8A6",
-            light: "#2DD4BF",
-            subtle: "#0F766E",
-            glow: "rgba(13, 148, 136, 0.25)",
+        // Soft Coral semantic palette
+        coral: {
+          canvas: "#FFF5F5",
+          card: "#FFFFFF",
+          surface: "#FFF0EE",
+          border: "#F3D4D2",
+          borderMuted: "#FADBD8",
+          primary: {
+            DEFAULT: "#B91C1C",
+            hover: "#991B1B",
+            light: "#DC2626",
+            subtle: "#FEE2E2",
+            glow: "rgba(185, 28, 28, 0.18)",
           },
-          cyan: "#06B6D4",
-          emerald: "#10B981",
+          warm: "#FB923C",
+          ink: "#1F2937",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -69,9 +69,9 @@ const config: Config = {
         },
         // Semantic financial colors
         status: {
-          healthy: "#10b981", // Emerald 500
-          watch: "#f59e0b",   // Amber 500
-          risk: "#ef4444",    // Red 500
+          healthy: "#059669", // Emerald 600
+          watch: "#D97706",   // Amber 600
+          risk: "#DC2626",    // Red 600
         },
       },
       borderRadius: {
@@ -96,4 +96,3 @@ const config: Config = {
 };
 
 export default config;
-

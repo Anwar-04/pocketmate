@@ -40,7 +40,7 @@ function renderFormattedText(content: string) {
 
         if (isList) {
           return (
-            <ul key={pIdx} className="list-disc pl-4 space-y-1 text-slate-300">
+            <ul key={pIdx} className="list-disc pl-4 space-y-1 text-slate-700">
               {lines.map((item, iIdx) => {
                 const cleanItem = item.replace(/^[-*]\s+/, "").replace(/^\d+\.\s+/, "");
                 return <li key={iIdx} dangerouslySetInnerHTML={{ __html: parseInlineMarkdown(cleanItem) }} />;
@@ -52,7 +52,7 @@ function renderFormattedText(content: string) {
         return (
           <p
             key={pIdx}
-            className="leading-relaxed font-normal text-slate-300"
+            className="leading-relaxed font-normal text-slate-700"
             dangerouslySetInnerHTML={{ __html: parseInlineMarkdown(p) }}
           />
         );
@@ -63,8 +63,8 @@ function renderFormattedText(content: string) {
 
 function parseInlineMarkdown(str: string): string {
   return str
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em class="text-slate-400">$1</em>');
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-bold">$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em class="text-slate-600">$1</em>');
 }
 
 function CoachChatInterface() {
@@ -96,7 +96,7 @@ function CoachChatInterface() {
         "Hi! I'm here to help you make confident spending choices between paydays.\n\nAsk me about an upcoming purchase, your current spending pace, or ways to keep your savings on track.",
       recommendation: "Choose one of the prompts below or type your own question.",
       suggestedFollowUps: [
-        "Can I afford a â‚¹2,000 purchase today?",
+        "Can I afford a ₹2,000 purchase today?",
         "Where did most of my salary go?",
         "How much can I safely spend this weekend?",
         "What are my biggest spending leaks?",
@@ -173,7 +173,7 @@ function CoachChatInterface() {
               "I encountered a temporary connection issue reaching the budget intelligence engine. Your salary-cycle figures remain secure.",
             recommendation: "Please try asking again or check your network.",
             suggestedFollowUps: [
-              "Can I afford a â‚¹1,500 purchase?",
+              "Can I afford a ₹1,500 purchase?",
               "How much can I spend this week?",
             ],
           },
@@ -205,33 +205,33 @@ function CoachChatInterface() {
 
   const lastCoachMessage = [...messages].reverse().find((m) => m.sender === "coach");
   const activeFollowUps = lastCoachMessage?.response?.suggestedFollowUps || [
-    "Can I afford a â‚¹2,000 purchase?",
+    "Can I afford a ₹2,000 purchase?",
     "Where did most of my salary go?",
     "How much can I spend this week?",
     "What expenses should I reduce?",
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col text-slate-100">
+    <div className="min-h-screen bg-[#FFF5F5] flex flex-col text-slate-900">
       <Navbar />
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-6 flex flex-col pb-24 md:pb-12">
         {/* Verified Context Badge Header */}
-        <div className="bg-[#131922] backdrop-blur-xl p-4 sm:p-5 rounded-3xl border border-[#243041] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div className="bg-white p-4 sm:p-5 rounded-3xl border border-[#F3D4D2] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-[#1B2330] flex items-center justify-center text-teal-400 border border-[#243041]">
+            <div className="h-10 w-10 rounded-2xl bg-[#FFE9E6] flex items-center justify-center text-[#B91C1C] border border-[#F3D4D2]">
               <MessageSquare className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
                   Financial Coach
                 </h2>
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
+                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Ready
                 </span>
               </div>
-              <p className="text-xs text-slate-400 font-normal">
+              <p className="text-xs text-slate-600 font-normal">
                 Ask about upcoming purchases or keeping your daily spending on track.
               </p>
             </div>
@@ -239,15 +239,15 @@ function CoachChatInterface() {
 
           <div className="flex items-center gap-2 self-start sm:self-center">
             {userMetrics?.safeDailySpend !== undefined && (
-              <div className="flex items-center gap-3 text-xs bg-[var(--background)] px-3.5 py-2 rounded-2xl border border-[#243041] text-slate-300 font-mono">
-                <span>Daily Limit: <strong className="text-emerald-400 font-bold">â‚¹{userMetrics.safeDailySpend.toLocaleString("en-IN")}/d</strong></span>
+              <div className="flex items-center gap-3 text-xs bg-[#FFF5F5] px-3.5 py-2 rounded-2xl border border-[#F3D4D2] text-slate-700 font-mono">
+                <span>Daily Limit: <strong className="text-emerald-700 font-bold">₹{userMetrics.safeDailySpend.toLocaleString("en-IN")}/d</strong></span>
               </div>
             )}
 
             <button
               onClick={handleResetChat}
               title="Start New Conversation"
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-[#1B2330] border border-transparent hover:border-[#243041] transition-colors"
+              className="p-2 rounded-xl text-slate-500 hover:text-[#B91C1C] hover:bg-[#FFF0EE] border border-transparent hover:border-[#F3D4D2] transition-colors"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -255,7 +255,7 @@ function CoachChatInterface() {
         </div>
 
         {/* Chat History Container */}
-        <div className="flex-1 bg-[#131922] backdrop-blur-xl rounded-3xl border border-[#243041] shadow-sm p-4 sm:p-6 overflow-y-auto space-y-6 min-h-[480px] max-h-[62vh]">
+        <div className="flex-1 bg-white rounded-3xl border border-[#F3D4D2] shadow-sm p-4 sm:p-6 overflow-y-auto space-y-6 min-h-[480px] max-h-[62vh]">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -267,8 +267,8 @@ function CoachChatInterface() {
               <div
                 className={`h-8 w-8 rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-bold shadow-sm ${
                   msg.sender === "user"
-                    ? "bg-[#1B2330] text-white border border-[#243041]"
-                    : "bg-teal-600 text-white shadow-[0_0_10px_rgba(13,148,136,0.4)]"
+                    ? "bg-[#FFF0EE] text-[#B91C1C] border border-[#F3D4D2]"
+                    : "bg-gradient-to-tr from-[#B91C1C] to-[#FB923C] text-white"
                 }`}
               >
                 {msg.sender === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
@@ -280,34 +280,34 @@ function CoachChatInterface() {
                   msg.sender === "user" ? "items-end" : "items-start"
                 }`}
               >
-                <div className="text-[10px] text-slate-400 font-semibold mb-1 px-1">
-                  {msg.sender === "user" ? "You" : "SpendWise Coach"} â€¢ {msg.timestamp}
+                <div className="text-[10px] text-slate-500 font-semibold mb-1 px-1">
+                  {msg.sender === "user" ? "You" : "SpendWise Coach"} • {msg.timestamp}
                 </div>
 
                 {msg.sender === "user" ? (
-                  <div className="bg-[#1B2330] text-white px-4 py-3 rounded-2xl rounded-tr-sm text-sm font-medium border border-[#243041] shadow-sm">
+                  <div className="bg-[#B91C1C] text-white px-4 py-3 rounded-2xl rounded-tr-sm text-sm font-medium shadow-sm">
                     {msg.text}
                   </div>
                 ) : (
-                  <div className="bg-[var(--background)]/90 border border-[#243041] rounded-2xl rounded-tl-sm p-5 text-sm text-slate-300 space-y-3.5 shadow-sm">
+                  <div className="bg-[#FFF5F5] border border-[#F3D4D2] rounded-2xl rounded-tl-sm p-5 text-sm text-slate-700 space-y-3.5 shadow-sm">
                     {/* Affordability Verdict Badge */}
                     {msg.response?.affordability && (
                       <div className="flex items-center gap-2">
                         {msg.response.affordability === "yes" && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-950 text-emerald-300 border border-emerald-800 shadow-[0_0_10px_rgba(16,185,129,0.3)]">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                             Affordable This Cycle
                           </span>
                         )}
                         {msg.response.affordability === "yes_with_caution" && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-950 text-amber-300 border border-amber-800 shadow-[0_0_10px_rgba(245,158,11,0.3)]">
-                            <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-50 text-amber-700 border border-amber-200">
+                            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
                             Afford with Caution
                           </span>
                         )}
                         {msg.response.affordability === "no" && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-rose-950 text-rose-300 border border-rose-800 shadow-[0_0_10px_rgba(244,63,94,0.3)]">
-                            <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-rose-50 text-rose-700 border border-rose-200">
+                            <XCircle className="h-3.5 w-3.5 text-rose-600" />
                             Not Affordable This Cycle
                           </span>
                         )}
@@ -319,9 +319,9 @@ function CoachChatInterface() {
 
                     {/* Mathematical Impact Card */}
                     {msg.response?.impactOnFlexibleBudget && (
-                      <div className="bg-[#131922] p-3.5 rounded-xl border border-[#243041] text-xs text-slate-300 font-mono space-y-1 shadow-inner">
-                        <div className="flex items-center gap-1.5 font-bold text-slate-200">
-                          <TrendingUp className="h-3.5 w-3.5 text-teal-400" />
+                      <div className="bg-white p-3.5 rounded-xl border border-[#F3D4D2] text-xs text-slate-700 font-mono space-y-1">
+                        <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                          <TrendingUp className="h-3.5 w-3.5 text-[#B91C1C]" />
                           <span>Cycle Budget Impact:</span>
                         </div>
                         <p className="leading-relaxed">{msg.response.impactOnFlexibleBudget}</p>
@@ -330,10 +330,10 @@ function CoachChatInterface() {
 
                     {/* Action Recommendation */}
                     {msg.response?.recommendation && (
-                      <div className="pt-2.5 border-t border-[#243041] flex items-start gap-2 text-xs text-slate-300 font-medium">
-                        <ShieldCheck className="h-4 w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <div className="pt-2.5 border-t border-[#F3D4D2] flex items-start gap-2 text-xs text-slate-700 font-medium">
+                        <ShieldCheck className="h-4 w-4 text-emerald-700 flex-shrink-0 mt-0.5" />
                         <div>
-                          <strong className="text-white">Recommended Next Step:</strong>{" "}
+                          <strong className="text-slate-900">Recommended Next Step:</strong>{" "}
                           <span>{msg.response.recommendation}</span>
                         </div>
                       </div>
@@ -345,8 +345,8 @@ function CoachChatInterface() {
           ))}
 
           {loading && (
-            <div className="flex items-center gap-3 text-xs text-slate-400 font-medium p-3 bg-[#1B2330] rounded-2xl w-fit border border-[#243041] animate-pulse">
-              <Loader2 className="h-4 w-4 animate-spin text-teal-400" />
+            <div className="flex items-center gap-3 text-xs text-slate-600 font-medium p-3 bg-[#FFF0EE] rounded-2xl w-fit border border-[#F3D4D2] animate-pulse">
+              <Loader2 className="h-4 w-4 animate-spin text-[#B91C1C]" />
               <span>Analyzing salary cycle metrics...</span>
             </div>
           )}
@@ -356,7 +356,7 @@ function CoachChatInterface() {
 
         {/* Dynamic Suggested Follow-ups */}
         <div className="py-3">
-          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <MessageSquare className="h-3 w-3" />
             <span>Interactive Follow-up Prompts</span>
           </div>
@@ -366,10 +366,10 @@ function CoachChatInterface() {
                 key={idx}
                 onClick={() => handleSendMessage(q)}
                 disabled={loading}
-                className="text-xs bg-[#131922] hover:bg-[#1B2330] text-slate-300 font-semibold px-3.5 py-2 rounded-xl border border-[#243041] hover:border-teal-500/40 transition-all shadow-sm disabled:opacity-50 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5"
+                className="text-xs bg-white hover:bg-[#FFF0EE] text-slate-700 font-semibold px-3.5 py-2 rounded-xl border border-[#F3D4D2] hover:border-[#B91C1C]/40 transition-all shadow-sm disabled:opacity-50 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5"
               >
                 <span>{q}</span>
-                <ArrowRight className="h-3 w-3 text-slate-400" />
+                <ArrowRight className="h-3 w-3 text-[#B91C1C]" />
               </button>
             ))}
           </div>
@@ -381,21 +381,21 @@ function CoachChatInterface() {
             e.preventDefault();
             handleSendMessage(inputQuery);
           }}
-          className="bg-[#131922] p-2.5 rounded-3xl border border-[#243041] shadow-sm flex items-center gap-2 focus-within:border-teal-500/60 transition-colors"
+          className="bg-white p-2.5 rounded-3xl border border-[#F3D4D2] shadow-sm flex items-center gap-2 focus-within:border-[#B91C1C] transition-colors"
         >
           <input
             ref={inputRef}
             type="text"
             value={inputQuery}
             onChange={(e) => setInputQuery(e.target.value)}
-            placeholder="Ask anything (e.g. 'Can I buy â‚¹2,000 sneakers?', 'How should I budget this week?')..."
+            placeholder="Ask anything (e.g. 'Can I buy ₹2,000 sneakers?', 'How should I budget this week?')..."
             disabled={loading}
-            className="flex-1 px-4 py-2.5 text-sm text-white placeholder-slate-500 bg-transparent focus:outline-none"
+            className="flex-1 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 bg-transparent focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading || !inputQuery.trim()}
-            className="px-5 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-500 font-bold text-xs text-white transition-all shadow-md shadow-teal-900/40 disabled:opacity-50 flex items-center gap-1.5 border border-teal-500/30"
+            className="px-5 py-2.5 rounded-2xl bg-[#B91C1C] hover:bg-[#991B1B] font-bold text-xs text-white transition-all shadow-sm disabled:opacity-50 flex items-center gap-1.5"
           >
             <span>Send</span>
             <Send className="h-3.5 w-3.5" />
@@ -410,8 +410,8 @@ export default function CoachPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[var(--background)] flex items-center justify-center text-slate-100">
-          <Loader2 className="h-8 w-8 animate-spin text-teal-500" />
+        <div className="min-h-screen bg-[#FFF5F5] flex items-center justify-center text-slate-900">
+          <Loader2 className="h-8 w-8 animate-spin text-[#B91C1C]" />
         </div>
       }
     >
@@ -419,4 +419,3 @@ export default function CoachPage() {
     </Suspense>
   );
 }
-

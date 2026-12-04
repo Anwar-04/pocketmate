@@ -91,21 +91,21 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 text-slate-100">
+    <div className="min-h-screen bg-[#FFF5F5] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 text-slate-900">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link href="/" className="inline-flex items-center gap-2.5 mb-5 group">
-          <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-teal-600 via-teal-500 to-emerald-500 flex items-center justify-center text-white font-black text-xl shadow-[0_0_15px_rgba(13,148,136,0.3)] border border-teal-500/30 group-hover:scale-105 transition-transform">
-            â‚¹
+          <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-[#B91C1C] via-[#DC2626] to-[#FB923C] flex items-center justify-center text-white font-black text-xl shadow-sm border border-[#B91C1C]/20 group-hover:scale-105 transition-transform">
+            ₹
           </div>
-          <span className="font-extrabold text-white tracking-tight text-2xl flex items-center gap-1.5">
+          <span className="font-extrabold text-slate-900 tracking-tight text-2xl flex items-center gap-1.5">
             SpendWise
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" />
           </span>
         </Link>
-        <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
           {mode === "signin" ? "Welcome back" : "Create your account"}
         </h2>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-slate-600">
           {mode === "signin"
             ? "Sign in to see today's safe spending limit"
             : "Set up your budget and track spending until payday"}
@@ -113,17 +113,17 @@ function LoginForm() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-[#131922] backdrop-blur-xl py-8 px-6 shadow-2xl rounded-3xl border border-[#243041] sm:px-10">
+        <div className="bg-white py-8 px-6 shadow-xl shadow-[#B91C1C]/5 rounded-3xl border border-[#F3D4D2] sm:px-10">
           {/* Google OAuth Action */}
           <div className="space-y-3 mb-6">
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={googleLoading || loading}
-              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-[var(--background)] hover:bg-[#1B2330] text-white border border-[#243041] transition-all hover:border-slate-500 shadow-md disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-[#FFF5F5] hover:bg-[#FFE9E6] text-slate-800 border border-[#F3D4D2] transition-all hover:border-[#B91C1C]/40 shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {googleLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin text-white" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#B91C1C]" />
               ) : (
                 <svg className="h-4 w-4" viewBox="0 0 24 24">
                   <path
@@ -149,17 +149,17 @@ function LoginForm() {
 
             <div className="relative my-6 text-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[#243041]" />
+                <div className="w-full border-t border-[#F3D4D2]" />
               </div>
-              <span className="relative bg-[#131922] px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="relative bg-white px-3 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 Or continue with email
               </span>
             </div>
           </div>
 
           {errorMessage && (
-            <div className="mb-4 p-3.5 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-300 text-xs flex items-start gap-2">
-              <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5 text-rose-400" />
+            <div className="mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+              <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5 text-rose-600" />
               <span className="leading-relaxed">{errorMessage}</span>
             </div>
           )}
@@ -167,7 +167,7 @@ function LoginForm() {
           <form className="space-y-4" onSubmit={handleSubmit}>
             {mode === "signup" && (
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                   Full Name
                 </label>
                 <div className="relative rounded-xl shadow-sm">
@@ -189,14 +189,14 @@ function LoginForm() {
                       }
                     }}
                     placeholder="e.g. Anwar Hussain"
-                    className="block w-full pl-10 pr-3.5 py-2.5 border border-[#243041] rounded-xl text-sm bg-[var(--background)] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="block w-full pl-10 pr-3.5 py-2.5 border border-[#F3D4D2] rounded-xl text-sm bg-[#FFF5F5] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Email Address
               </label>
               <div className="relative rounded-xl shadow-sm">
@@ -219,13 +219,13 @@ function LoginForm() {
                     }
                   }}
                   placeholder="name@company.com"
-                  className="block w-full pl-10 pr-3.5 py-2.5 border border-[#243041] rounded-xl text-sm bg-[var(--background)] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="block w-full pl-10 pr-3.5 py-2.5 border border-[#F3D4D2] rounded-xl text-sm bg-[#FFF5F5] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Password
               </label>
               <div className="relative rounded-xl shadow-sm">
@@ -242,8 +242,8 @@ function LoginForm() {
                     setPassword(e.target.value);
                     if (errorMessage) setErrorMessage(null);
                   }}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
-                  className="block w-full pl-10 pr-3.5 py-2.5 border border-[#243041] rounded-xl text-sm bg-[var(--background)] text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
+                  placeholder="••••••••"
+                  className="block w-full pl-10 pr-3.5 py-2.5 border border-[#F3D4D2] rounded-xl text-sm bg-[#FFF5F5] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C] font-mono"
                 />
               </div>
               {mode === "signup" && (
@@ -256,7 +256,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading || googleLoading}
-              className="w-full mt-2 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 transition-all shadow-[0_0_20px_rgba(13,148,136,0.25)] disabled:opacity-50 border border-teal-500/30 cursor-pointer"
+              className="w-full mt-2 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] transition-all shadow-md shadow-[#B91C1C]/20 disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin text-white" />
@@ -280,7 +280,7 @@ function LoginForm() {
                   window.history.replaceState(null, "", nextMode === "signup" ? "/login?mode=signup" : "/login");
                 } catch {}
               }}
-              className="text-xs font-bold text-teal-400 hover:text-teal-300 cursor-pointer"
+              className="text-xs font-bold text-[#B91C1C] hover:text-[#991B1B] cursor-pointer"
             >
               {mode === "signin"
                 ? "Don't have an account? Sign up"
@@ -297,8 +297,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[var(--background)] flex items-center justify-center text-slate-100">
-          <Loader2 className="h-8 w-8 animate-spin text-teal-500" />
+        <div className="min-h-screen bg-[#FFF5F5] flex items-center justify-center text-slate-900">
+          <Loader2 className="h-8 w-8 animate-spin text-[#B91C1C]" />
         </div>
       }
     >
@@ -306,4 +306,3 @@ export default function LoginPage() {
     </Suspense>
   );
 }
-

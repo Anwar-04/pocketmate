@@ -94,35 +94,35 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] py-12 px-4 sm:px-6 lg:px-8 text-slate-100">
+    <div className="min-h-screen bg-[#FFF5F5] py-12 px-4 sm:px-6 lg:px-8 text-slate-900">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#131922] border border-[#243041] text-teal-300 text-xs font-semibold mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#F3D4D2] text-[#B91C1C] text-xs font-semibold mb-3 shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B91C1C]" />
             <span>Quick 1-Minute Setup</span>
           </div>
-          <h1 className="text-3xl font-black text-white tracking-tight">
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight">
             Set up your monthly budget
           </h1>
-          <p className="mt-2 text-sm text-slate-400 max-w-lg mx-auto">
+          <p className="mt-2 text-sm text-slate-600 max-w-lg mx-auto">
             Enter your salary, payday, and fixed commitments. SpendWise calculates how much you can spend each day without running short.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Configuration Form */}
-          <div className="lg:col-span-7 bg-[#131922] backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-[#243041] shadow-2xl">
+          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#F3D4D2] shadow-xl shadow-[#B91C1C]/5">
             {error && (
-              <div className="mb-6 p-4 rounded-2xl bg-rose-950/70 border border-rose-800 text-rose-300 text-xs flex items-start gap-3">
-                <AlertCircle className="h-4 w-4 text-rose-400 flex-shrink-0 mt-0.5" />
+              <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-3">
+                <AlertCircle className="h-4 w-4 text-rose-600 flex-shrink-0 mt-0.5" />
                 <div className="leading-relaxed">{error}</div>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                   Your Full Name
                 </label>
                 <input
@@ -131,18 +131,18 @@ export default function OnboardingPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Anwar Hussain"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                    Monthly Net Salary (â‚¹)
+                  <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                    Monthly Net Salary (₹)
                   </label>
                   <div className="relative">
                     <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">
-                      â‚¹
+                      ₹
                     </span>
                     <input
                       type="number"
@@ -151,13 +151,13 @@ export default function OnboardingPage() {
                       step={500}
                       value={monthlySalary}
                       onChange={(e) => setMonthlySalary(Number(e.target.value))}
-                      className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
+                      className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C] font-mono"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                     Salary Credit Day
                   </label>
                   <div className="relative">
@@ -167,7 +167,7 @@ export default function OnboardingPage() {
                     <select
                       value={salaryDate}
                       onChange={(e) => setSalaryDate(Number(e.target.value))}
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                     >
                       {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
                         <option key={day} value={day}>
@@ -188,19 +188,19 @@ export default function OnboardingPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                  Current Liquid Cash Balance (â‚¹)
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                  Current Liquid Cash Balance (₹)
                 </label>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">
-                    â‚¹
+                    ₹
                   </span>
                   <input
                     type="number"
                     min={0}
                     value={currentBalance}
                     onChange={(e) => setCurrentBalance(Number(e.target.value))}
-                    className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
+                    className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C] font-mono"
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500">
@@ -208,19 +208,19 @@ export default function OnboardingPage() {
                 </p>
               </div>
 
-              <div className="border-t border-[#243041] pt-5 space-y-4">
+              <div className="border-t border-[#F3D4D2] pt-5 space-y-4">
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      Monthly Savings Goal (â‚¹)
+                    <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                      Monthly Savings Goal (₹)
                     </label>
-                    <span className="text-[11px] text-emerald-400 font-bold">
+                    <span className="text-[11px] text-emerald-700 font-bold">
                       Protected First
                     </span>
                   </div>
                   <div className="relative">
                     <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">
-                      â‚¹
+                      ₹
                     </span>
                     <input
                       type="number"
@@ -228,7 +228,7 @@ export default function OnboardingPage() {
                       step={500}
                       value={monthlySavingsGoal}
                       onChange={(e) => setMonthlySavingsGoal(Number(e.target.value))}
-                      className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-emerald-400 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
+                      className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-emerald-700 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600 font-mono"
                     />
                   </div>
                   <p className="mt-1 text-[11px] text-slate-500">
@@ -237,12 +237,12 @@ export default function OnboardingPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                    Committed Monthly Bills & Rent (â‚¹)
+                  <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                    Committed Monthly Bills & Rent (₹)
                   </label>
                   <div className="relative">
                     <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">
-                      â‚¹
+                      ₹
                     </span>
                     <input
                       type="number"
@@ -250,7 +250,7 @@ export default function OnboardingPage() {
                       step={500}
                       value={upcomingEssentials}
                       onChange={(e) => setUpcomingEssentials(Number(e.target.value))}
-                      className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
+                      className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C] font-mono"
                     />
                   </div>
                   <p className="mt-1 text-[11px] text-slate-500">
@@ -262,7 +262,7 @@ export default function OnboardingPage() {
               <button
                 type="submit"
                 disabled={loading || !liveBudget.isValid}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 transition-all shadow-lg shadow-teal-900/30 disabled:opacity-50 mt-6 border border-teal-500/30 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] transition-all shadow-md shadow-[#B91C1C]/20 disabled:opacity-50 mt-6 cursor-pointer"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin text-white" />
@@ -277,26 +277,26 @@ export default function OnboardingPage() {
           </div>
 
           {/* Real-time Live Calculation Preview */}
-          <div className="lg:col-span-5 bg-[#131922] text-white p-6 sm:p-7 rounded-3xl border border-[#243041] shadow-2xl flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-white text-slate-900 p-6 sm:p-7 rounded-3xl border border-[#F3D4D2] shadow-xl shadow-[#B91C1C]/5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-2 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>Budget Preview</span>
               </div>
-              <h3 className="text-xl font-bold text-white mb-6">
+              <h3 className="text-xl font-bold text-slate-900 mb-6">
                 Your Daily Pace
               </h3>
 
               {/* The Hero Preview */}
-              <div className="bg-[var(--background)] rounded-2xl p-5 border border-[#243041] mb-6 shadow-inner">
-                <span className="text-xs text-slate-400 font-medium">
+              <div className="bg-[#FFF5F5] rounded-2xl p-5 border border-[#F3D4D2] mb-6">
+                <span className="text-xs text-slate-600 font-medium">
                   Estimated Safe Daily Spend
                 </span>
                 <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-4xl font-black text-emerald-400 tabular-nums">
+                  <span className="text-4xl font-black text-[#B91C1C] tabular-nums">
                     {formatINR(liveBudget.safeDailySpend)}
                   </span>
-                  <span className="text-xs text-slate-400">/ day</span>
+                  <span className="text-xs text-slate-500">/ day</span>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-2">
                   Estimated based on {liveBudget.daysRemaining} days remaining until your payday.
@@ -304,30 +304,30 @@ export default function OnboardingPage() {
               </div>
 
               {/* Mathematical Breakdown */}
-              <div className="space-y-2.5 text-xs font-mono border-t border-[#243041] pt-4">
-                <div className="flex justify-between text-slate-400">
+              <div className="space-y-2.5 text-xs font-mono border-t border-[#F3D4D2] pt-4">
+                <div className="flex justify-between text-slate-600">
                   <span>Monthly Salary:</span>
-                  <span className="text-white font-bold">{formatINR(monthlySalary)}</span>
+                  <span className="text-slate-900 font-bold">{formatINR(monthlySalary)}</span>
                 </div>
-                <div className="flex justify-between text-rose-400">
-                  <span>âˆ’ Committed Essentials:</span>
-                  <span>âˆ’ {formatINR(upcomingEssentials)}</span>
+                <div className="flex justify-between text-rose-700">
+                  <span>− Committed Essentials:</span>
+                  <span>− {formatINR(upcomingEssentials)}</span>
                 </div>
-                <div className="flex justify-between text-emerald-400">
-                  <span>âˆ’ Savings Goal (Protected):</span>
-                  <span>âˆ’ {formatINR(monthlySavingsGoal)}</span>
+                <div className="flex justify-between text-emerald-700">
+                  <span>− Savings Goal (Protected):</span>
+                  <span>− {formatINR(monthlySavingsGoal)}</span>
                 </div>
-                <div className="border-t border-dashed border-[#243041] pt-2 flex justify-between text-sm font-bold text-white">
+                <div className="border-t border-dashed border-[#F3D4D2] pt-2 flex justify-between text-sm font-bold text-slate-900">
                   <span>= Spendable Cash Left:</span>
-                  <span className={liveBudget.flexibleMoney >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                  <span className={liveBudget.flexibleMoney >= 0 ? "text-emerald-700" : "text-rose-700"}>
                     {formatINR(liveBudget.flexibleMoney)}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-[#243041] text-[11px] text-slate-400 flex items-start gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+            <div className="mt-8 pt-4 border-t border-[#F3D4D2] text-[11px] text-slate-600 flex items-start gap-2">
+              <ShieldCheck className="h-4 w-4 text-emerald-700 flex-shrink-0 mt-0.5" />
               <span>
                 Your bills and savings goal are protected first. What remains is divided across the days until payday.
               </span>
@@ -338,4 +338,3 @@ export default function OnboardingPage() {
     </div>
   );
 }
-

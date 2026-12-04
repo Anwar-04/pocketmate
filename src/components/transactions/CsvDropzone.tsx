@@ -11,7 +11,6 @@ import {
   AlertCircle,
   Loader2,
   SlidersHorizontal,
-  ArrowRight,
 } from "lucide-react";
 
 interface CsvDropzoneProps {
@@ -185,24 +184,24 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
   const totalImportAmount = parseResult?.validRows.reduce((sum, r) => sum + r.amount, 0) || 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="bg-[#131922] w-full max-w-2xl rounded-3xl border border-[#243041] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="bg-white w-full max-w-2xl rounded-3xl border border-[#F3D4D2] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-slate-900">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#243041] flex items-center justify-between bg-[var(--background)]/80">
+        <div className="px-6 py-4 border-b border-[#F3D4D2] flex items-center justify-between bg-[#FFF5F5]">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-teal-950 text-teal-400 flex items-center justify-center border border-teal-800/60 shadow-[0_0_10px_rgba(13,148,136,0.2)]">
+            <div className="h-8 w-8 rounded-xl bg-[#FFE9E6] text-[#B91C1C] flex items-center justify-center border border-[#F3D4D2]">
               <FileSpreadsheet className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Import CSV Statement</h3>
-              <p className="text-xs text-slate-400">
-                Supports HDFC, SBI, ICICI, Axis, Kotak, Excel & generic bank statements
+              <h3 className="text-base font-bold text-slate-900">Import CSV Statement</h3>
+              <p className="text-xs text-slate-600">
+                Supports HDFC, SBI, ICICI, Axis, Kotak, Excel &amp; generic bank statements
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#1B2330] transition-colors"
+            className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-[#FFE9E6] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -211,14 +210,14 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
         {/* Content */}
         <div className="p-6 overflow-y-auto space-y-4">
           {error && (
-            <div className="p-3.5 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-300 text-xs flex items-start gap-2">
-              <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5 text-rose-400" />
+            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+              <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5 text-rose-600" />
               <div className="flex-1">
                 <span className="font-semibold block">{error}</span>
                 {parseResult && parseResult.headers.length > 0 && !showColumnMapper && (
                   <button
                     onClick={() => setShowColumnMapper(true)}
-                    className="text-teal-400 hover:underline mt-1 inline-flex items-center gap-1 font-semibold"
+                    className="text-[#B91C1C] hover:underline mt-1 inline-flex items-center gap-1 font-semibold"
                   >
                     <SlidersHorizontal className="h-3 w-3" />
                     <span>Select columns manually &rarr;</span>
@@ -241,8 +240,8 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-3xl p-8 text-center cursor-pointer transition-all ${
                   isDragging
-                    ? "border-teal-500 bg-teal-950/30"
-                    : "border-[#243041] hover:border-slate-600 bg-[var(--background)]/70"
+                    ? "border-[#B91C1C] bg-[#FFE9E6]/60"
+                    : "border-[#F3D4D2] hover:border-[#B91C1C]/50 bg-[#FFF5F5]"
                 }`}
               >
                 <input
@@ -252,22 +251,22 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                   onChange={handleFileInput}
                   className="hidden"
                 />
-                <UploadCloud className="h-10 w-10 text-indigo-400 mx-auto mb-3" />
-                <p className="text-sm font-bold text-white">
+                <UploadCloud className="h-10 w-10 text-[#B91C1C] mx-auto mb-3" />
+                <p className="text-sm font-bold text-slate-900">
                   Click to browse or drag and drop your CSV file here
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Supports bank CSVs with Date, Description (or Narration), and Amount (or Debit/Withdrawal).
                 </p>
               </div>
 
               {/* Fast-Track Demo Button */}
-              <div className="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between">
-                <span className="text-xs text-slate-400">Want to test with sample data?</span>
+              <div className="mt-4 pt-4 border-t border-[#F3D4D2] flex items-center justify-between">
+                <span className="text-xs text-slate-600">Want to test with sample data?</span>
                 <button
                   type="button"
                   onClick={handleLoadSample}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-950/80 text-emerald-300 hover:bg-emerald-900/60 transition-colors border border-emerald-800/80"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors border border-emerald-200"
                 >
                   <span>Load Sample CSV (20 Rows)</span>
                 </button>
@@ -276,14 +275,14 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
           ) : (
             /* Parsed File & Mapping State */
             <div className="space-y-4">
-              <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
+              <div className="flex items-center justify-between bg-[#FFF5F5] p-3.5 rounded-2xl border border-[#F3D4D2]">
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-400 flex-shrink-0" />
+                  <CheckCircle2 className="h-5 w-5 text-emerald-600 flex-shrink-0" />
                   <div>
-                    <p className="text-xs font-bold text-white">{fileName}</p>
-                    <p className="text-[11px] text-slate-400">
-                      {parseResult?.validRows.length || 0} valid transactions found â€¢ Total:{" "}
-                      <strong className="text-rose-400">{formatINR(totalImportAmount)}</strong>
+                    <p className="text-xs font-bold text-slate-900">{fileName}</p>
+                    <p className="text-[11px] text-slate-600">
+                      {parseResult?.validRows.length || 0} valid transactions found • Total:{" "}
+                      <strong className="text-rose-700">{formatINR(totalImportAmount)}</strong>
                     </p>
                   </div>
                 </div>
@@ -292,9 +291,9 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                   {parseResult && parseResult.headers.length > 0 && (
                     <button
                       onClick={() => setShowColumnMapper(!showColumnMapper)}
-                      className="px-2.5 py-1 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-lg border border-slate-800 flex items-center gap-1"
+                      className="px-2.5 py-1 text-xs font-semibold bg-white hover:bg-[#FFF0EE] text-slate-700 rounded-lg border border-[#F3D4D2] flex items-center gap-1"
                     >
-                      <SlidersHorizontal className="h-3 w-3 text-indigo-400" />
+                      <SlidersHorizontal className="h-3 w-3 text-[#B91C1C]" />
                       <span>{showColumnMapper ? "Hide Mapping" : "Map Columns"}</span>
                     </button>
                   )}
@@ -305,7 +304,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                       setError(null);
                       setShowColumnMapper(false);
                     }}
-                    className="text-xs font-semibold text-slate-400 hover:text-rose-400 px-2 py-1"
+                    className="text-xs font-semibold text-slate-500 hover:text-rose-700 px-2 py-1"
                   >
                     Change File
                   </button>
@@ -314,19 +313,19 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
 
               {/* Column Mapping Selectors (Auto or Manual) */}
               {showColumnMapper && parseResult && parseResult.headers.length > 0 && (
-                <div className="p-4 bg-indigo-950/30 border border-indigo-500/30 rounded-2xl space-y-3">
+                <div className="p-4 bg-[#FFF5F5] border border-[#F3D4D2] rounded-2xl space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-indigo-200">
+                    <span className="text-xs font-bold text-[#B91C1C]">
                       Select CSV Columns
                     </span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-500">
                       Pick headers from your statement
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                      <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                         Date Column
                       </label>
                       <select
@@ -335,7 +334,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                           setSelectedDateCol(e.target.value);
                           handleApplyColumnOverrides(e.target.value, selectedDescCol, selectedAmountCol, selectedCatCol);
                         }}
-                        className="w-full bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-indigo-500"
+                        className="w-full bg-white border border-[#F3D4D2] text-slate-900 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-[#B91C1C]"
                       >
                         <option value="">-- Choose Date --</option>
                         {parseResult.headers.map((h) => (
@@ -347,7 +346,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                      <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                         Description / Narration
                       </label>
                       <select
@@ -356,7 +355,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                           setSelectedDescCol(e.target.value);
                           handleApplyColumnOverrides(selectedDateCol, e.target.value, selectedAmountCol, selectedCatCol);
                         }}
-                        className="w-full bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-indigo-500"
+                        className="w-full bg-white border border-[#F3D4D2] text-slate-900 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-[#B91C1C]"
                       >
                         <option value="">-- Choose Description --</option>
                         {parseResult.headers.map((h) => (
@@ -368,7 +367,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                      <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                         Amount / Debit Column
                       </label>
                       <select
@@ -377,7 +376,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                           setSelectedAmountCol(e.target.value);
                           handleApplyColumnOverrides(selectedDateCol, selectedDescCol, e.target.value, selectedCatCol);
                         }}
-                        className="w-full bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-indigo-500"
+                        className="w-full bg-white border border-[#F3D4D2] text-slate-900 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-[#B91C1C]"
                       >
                         <option value="">-- Choose Amount --</option>
                         {parseResult.headers.map((h) => (
@@ -389,7 +388,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                      <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                         Category (Optional)
                       </label>
                       <select
@@ -398,7 +397,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                           setSelectedCatCol(e.target.value);
                           handleApplyColumnOverrides(selectedDateCol, selectedDescCol, selectedAmountCol, e.target.value);
                         }}
-                        className="w-full bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-indigo-500"
+                        className="w-full bg-white border border-[#F3D4D2] text-slate-900 text-xs rounded-xl p-2 font-medium focus:ring-1 focus:ring-[#B91C1C]"
                       >
                         <option value="none">Auto-Categorize from text</option>
                         {parseResult.headers.map((h) => (
@@ -415,12 +414,12 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
               {/* 5-Row Preview Table */}
               {parseResult && parseResult.validRows.length > 0 && (
                 <div>
-                  <p className="text-xs font-bold text-slate-300 mb-2">
+                  <p className="text-xs font-bold text-slate-700 mb-2">
                     Preview (First 5 of {parseResult.validRows.length} transactions):
                   </p>
-                  <div className="border border-[#243041] rounded-2xl overflow-hidden bg-[var(--background)]">
+                  <div className="border border-[#F3D4D2] rounded-2xl overflow-hidden bg-white">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#131922] border-b border-[#243041] text-[10px] uppercase font-bold text-slate-400">
+                      <thead className="bg-[#FFF5F5] border-b border-[#F3D4D2] text-[10px] uppercase font-bold text-slate-600">
                         <tr>
                           <th className="py-2.5 px-3">Date</th>
                           <th className="py-2.5 px-3">Description</th>
@@ -428,22 +427,22 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
                           <th className="py-2.5 px-3 text-right">Amount</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#243041]">
+                      <tbody className="divide-y divide-[#F3D4D2]/70">
                         {parseResult.validRows.slice(0, 5).map((row, idx) => (
-                          <tr key={idx} className="hover:bg-[#1B2330]/50">
-                            <td className="py-2.5 px-3 font-mono text-slate-400 whitespace-nowrap">
+                          <tr key={idx} className="hover:bg-[#FFF5F5]/60">
+                            <td className="py-2.5 px-3 font-mono text-slate-500 whitespace-nowrap">
                               {row.date}
                             </td>
-                            <td className="py-2.5 px-3 font-medium text-white truncate max-w-xs">
+                            <td className="py-2.5 px-3 font-medium text-slate-900 truncate max-w-xs">
                               {row.description}
                             </td>
                             <td className="py-2.5 px-3">
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-teal-950 text-teal-300 border border-teal-800/60">
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#FFE9E6] text-[#B91C1C] border border-[#F3D4D2]">
                                 {row.category}
                               </span>
                             </td>
-                            <td className="py-2.5 px-3 text-right font-mono font-bold text-rose-400 whitespace-nowrap">
-                              - {formatINR(row.amount)}
+                            <td className="py-2.5 px-3 text-right font-mono font-bold text-rose-700 whitespace-nowrap">
+                              − {formatINR(row.amount)}
                             </td>
                           </tr>
                         ))}
@@ -457,11 +456,11 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[#243041] flex items-center justify-end gap-3 bg-[var(--background)]/60">
+        <div className="px-6 py-4 border-t border-[#F3D4D2] flex items-center justify-end gap-3 bg-[#FFF5F5]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white"
+            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
           >
             Cancel
           </button>
@@ -469,7 +468,7 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
             type="button"
             disabled={!parseResult || parseResult.validRows.length === 0 || importing}
             onClick={handleConfirmImport}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 font-bold text-xs text-white transition-all shadow-[0_0_15px_rgba(13,148,136,0.3)] disabled:opacity-50 flex items-center gap-1.5 border border-teal-500/30"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] font-bold text-xs text-white transition-all shadow-sm disabled:opacity-50 flex items-center gap-1.5"
           >
             {importing && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             <span>
@@ -483,4 +482,3 @@ export function CsvDropzone({ isOpen, onClose, onSuccess }: CsvDropzoneProps) {
     </div>
   );
 }
-

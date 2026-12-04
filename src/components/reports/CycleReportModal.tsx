@@ -10,10 +10,7 @@ import {
   FileText,
   ShieldCheck,
   TrendingDown,
-  Flame,
-  CheckCircle2,
   AlertTriangle,
-  Clock,
 } from "lucide-react";
 
 interface CycleReportModalProps {
@@ -110,20 +107,20 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150 overflow-y-auto">
-      <div className="bg-[#131922] w-full max-w-4xl rounded-3xl border border-[#243041] shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh] text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-150 overflow-y-auto">
+      <div className="bg-white w-full max-w-4xl rounded-3xl border border-[#F3D4D2] shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh] text-slate-900">
         {/* Modal Controls Header (Hidden during Print) */}
-        <div className="no-print px-6 py-4 border-b border-[#243041] flex items-center justify-between bg-[var(--background)]/80">
+        <div className="no-print px-6 py-4 border-b border-[#F3D4D2] flex items-center justify-between bg-[#FFF5F5]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-teal-950 text-teal-400 border border-teal-800/60 shadow-[0_0_12px_rgba(13,148,136,0.2)]">
+            <div className="p-2 rounded-xl bg-[#FFE9E6] text-[#B91C1C] border border-[#F3D4D2]">
               <FileText className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white tracking-tight">
+              <h3 className="text-base font-bold text-slate-900 tracking-tight">
                 Executive Salary-to-Salary Statement
               </h3>
-              <p className="text-xs text-slate-400 font-medium">
-                Cycle: {cycle.cycleStartFormatted} â€“ {cycle.nextPaydayFormatted} â€¢ Monthly Summary
+              <p className="text-xs text-slate-600 font-medium">
+                Cycle: {cycle.cycleStartFormatted} – {cycle.nextPaydayFormatted} • Monthly Summary
               </p>
             </div>
           </div>
@@ -132,16 +129,16 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
             <button
               onClick={handleExportCsv}
               disabled={downloadingCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--background)] hover:bg-[#1B2330] text-slate-200 border border-[#243041] text-xs font-bold transition-all disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#FFF0EE] text-slate-700 border border-[#F3D4D2] text-xs font-bold transition-all disabled:opacity-50"
               title="Download CSV Spreadsheet"
             >
-              <Download className="h-3.5 w-3.5 text-emerald-400" />
+              <Download className="h-3.5 w-3.5 text-emerald-600" />
               <span>{downloadingCsv ? "Exporting..." : "CSV Export"}</span>
             </button>
 
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-xs shadow-[0_0_15px_rgba(13,148,136,0.3)] border border-teal-500/30 transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] text-white font-bold text-xs shadow-sm transition-all"
               title="Print or Save as PDF"
             >
               <Printer className="h-3.5 w-3.5" />
@@ -150,7 +147,7 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-[#1B2330] transition-colors ml-1"
+              className="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-[#FFE9E6] transition-colors ml-1"
             >
               <X className="h-4 w-4" />
             </button>
@@ -158,29 +155,29 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
         </div>
 
         {/* Printable Document Container */}
-        <div id="printable-cycle-report" className="print-page p-6 sm:p-8 overflow-y-auto space-y-6 text-xs bg-[var(--background)]">
+        <div id="printable-cycle-report" className="print-page p-6 sm:p-8 overflow-y-auto space-y-6 text-xs bg-white">
           {/* Statement Header */}
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-[#243041]">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-[#F3D4D2]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-lg font-black tracking-tight text-white uppercase font-mono">
-                  SPEND<span className="text-teal-400">WISE</span>
+                <span className="text-lg font-black tracking-tight text-slate-900 uppercase font-mono">
+                  SPEND<span className="text-[#B91C1C]">WISE</span>
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-950/80 text-teal-300 border border-teal-800/60 uppercase tracking-widest">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FFE9E6] text-[#B91C1C] border border-[#F3D4D2] uppercase tracking-widest">
                   Cycle Summary
                 </span>
               </div>
-              <p className="text-xs text-slate-400 font-medium mt-1">
+              <p className="text-xs text-slate-600 font-medium mt-1">
                 Salary-Cycle Spending &amp; Savings Statement
               </p>
             </div>
 
             <div className="text-left sm:text-right font-mono space-y-0.5">
-              <div className="text-slate-400 font-bold text-[11px]">
-                Report Ref: <span className="text-white">{reportId}</span>
+              <div className="text-slate-600 font-bold text-[11px]">
+                Report Ref: <span className="text-slate-900">{reportId}</span>
               </div>
-              <div className="text-slate-400 text-[10px]">Generated: {generatedDate}</div>
-              <div className="text-emerald-400 text-[10px] font-semibold">Active Cycle</div>
+              <div className="text-slate-500 text-[10px]">Generated: {generatedDate}</div>
+              <div className="text-emerald-700 text-[10px] font-semibold">Active Cycle</div>
             </div>
           </div>
 
@@ -188,20 +185,20 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
           <div
             className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
               metrics.budgetStatus === "healthy"
-                ? "bg-emerald-950/40 border-emerald-800/80 text-emerald-200"
+                ? "bg-emerald-50 border-emerald-200 text-emerald-900"
                 : metrics.budgetStatus === "watch"
-                ? "bg-amber-950/40 border-amber-800/80 text-amber-200"
-                : "bg-rose-950/40 border-rose-800/80 text-rose-200"
+                ? "bg-amber-50 border-amber-200 text-amber-900"
+                : "bg-rose-50 border-rose-200 text-rose-900"
             }`}
           >
             <div className="flex items-center gap-3">
               <div
                 className={`p-2 rounded-xl ${
                   metrics.budgetStatus === "healthy"
-                    ? "bg-emerald-900/60 text-emerald-300"
+                    ? "bg-emerald-100 text-emerald-700"
                     : metrics.budgetStatus === "watch"
-                    ? "bg-amber-900/60 text-amber-300"
-                    : "bg-rose-900/60 text-rose-300"
+                    ? "bg-amber-100 text-amber-700"
+                    : "bg-rose-100 text-rose-700"
                 }`}
               >
                 {metrics.budgetStatus === "healthy" ? (
@@ -217,7 +214,7 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
                   {metrics.budgetStatus === "healthy"
                     ? "EXECUTIVE STATUS: ON-TRACK & HEALTHY"
                     : metrics.budgetStatus === "watch"
-                    ? "EXECUTIVE STATUS: CAUTION â€” HIGH SPENDING PACE"
+                    ? "EXECUTIVE STATUS: CAUTION — HIGH SPENDING PACE"
                     : "EXECUTIVE STATUS: DEFICIT WARNING"}
                 </span>
                 <span className="text-xs opacity-90 block mt-0.5">
@@ -231,31 +228,31 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
               <span className="text-[10px] uppercase font-bold tracking-wider opacity-75 block">
                 Flexible Pool Remaining
               </span>
-              <span className="text-lg font-black text-white">{formatINR(metrics.flexibleMoney)}</span>
+              <span className="text-lg font-black text-slate-900">{formatINR(metrics.flexibleMoney)}</span>
             </div>
           </div>
 
           {/* Member & Cycle Information Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 font-mono">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#FFF5F5] p-4 rounded-2xl border border-[#F3D4D2] font-mono">
             <div>
-              <span className="text-[10px] text-slate-400 font-semibold block uppercase">Member Name</span>
-              <span className="text-xs font-bold text-white block mt-0.5">{profile.name}</span>
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Member Name</span>
+              <span className="text-xs font-bold text-slate-900 block mt-0.5">{profile.name}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 font-semibold block uppercase">Cycle Window</span>
-              <span className="text-xs font-bold text-slate-200 block mt-0.5">
-                {cycle.cycleStartFormatted} â€“ {cycle.nextPaydayFormatted}
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Cycle Window</span>
+              <span className="text-xs font-bold text-slate-800 block mt-0.5">
+                {cycle.cycleStartFormatted} – {cycle.nextPaydayFormatted}
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 font-semibold block uppercase">Progress</span>
-              <span className="text-xs font-bold text-indigo-300 block mt-0.5">
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Progress</span>
+              <span className="text-xs font-bold text-[#B91C1C] block mt-0.5">
                 Day {cycle.daysElapsed} of {cycle.totalDaysInCycle} ({timeProgress}%)
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 font-semibold block uppercase">Target Payday</span>
-              <span className="text-xs font-bold text-emerald-400 block mt-0.5">
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Target Payday</span>
+              <span className="text-xs font-bold text-emerald-700 block mt-0.5">
                 {cycle.daysUntilPayday} days remaining
               </span>
             </div>
@@ -263,12 +260,12 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
 
           {/* Core Mathematical Reconciliation Table */}
           <div>
-            <h4 className="text-xs font-black text-white uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+            <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
               <span>1. Salary Cycle Budget Reconciliation</span>
             </h4>
-            <div className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-950">
+            <div className="border border-[#F3D4D2] rounded-2xl overflow-hidden bg-white">
               <table className="w-full text-left">
-                <thead className="bg-slate-900 border-b border-slate-800 text-[10px] font-bold text-slate-400 uppercase">
+                <thead className="bg-[#FFF5F5] border-b border-[#F3D4D2] text-[10px] font-bold text-slate-600 uppercase">
                   <tr>
                     <th className="py-2.5 px-3.5">Financial Component</th>
                     <th className="py-2.5 px-3.5 text-right">Allocated Amount</th>
@@ -276,56 +273,56 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
                     <th className="py-2.5 px-3.5">Architectural Role</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70 font-mono">
+                <tbody className="divide-y divide-[#F3D4D2]/70 font-mono">
                   <tr>
-                    <td className="py-2.5 px-3.5 font-bold text-white font-sans">Net Take-Home Salary</td>
-                    <td className="py-2.5 px-3.5 text-right font-black text-white">{formatINR(metrics.monthlySalary)}</td>
-                    <td className="py-2.5 px-3.5 text-right text-slate-300">100.0%</td>
-                    <td className="py-2.5 px-3.5 text-slate-400 font-sans">Net take-home income</td>
+                    <td className="py-2.5 px-3.5 font-bold text-slate-900 font-sans">Net Take-Home Salary</td>
+                    <td className="py-2.5 px-3.5 text-right font-black text-slate-900">{formatINR(metrics.monthlySalary)}</td>
+                    <td className="py-2.5 px-3.5 text-right text-slate-600">100.0%</td>
+                    <td className="py-2.5 px-3.5 text-slate-600 font-sans">Net take-home income</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-bold text-amber-300 font-sans">Committed Fixed Essentials</td>
-                    <td className="py-2.5 px-3.5 text-right font-bold text-amber-300">
-                      - {formatINR(metrics.upcomingEssentials)}
+                    <td className="py-2.5 px-3.5 font-bold text-amber-700 font-sans">Committed Fixed Essentials</td>
+                    <td className="py-2.5 px-3.5 text-right font-bold text-amber-700">
+                      − {formatINR(metrics.upcomingEssentials)}
                     </td>
-                    <td className="py-2.5 px-3.5 text-right text-slate-300">
+                    <td className="py-2.5 px-3.5 text-right text-slate-600">
                       {Math.round((metrics.upcomingEssentials / metrics.monthlySalary) * 100)}%
                     </td>
-                    <td className="py-2.5 px-3.5 text-slate-400 font-sans">Non-negotiable Rent, EMIs & Bills</td>
+                    <td className="py-2.5 px-3.5 text-slate-600 font-sans">Non-negotiable Rent, EMIs & Bills</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-bold text-emerald-300 font-sans">Protected Savings Goal</td>
-                    <td className="py-2.5 px-3.5 text-right font-bold text-emerald-300">
-                      - {formatINR(metrics.savingsGoal)}
+                    <td className="py-2.5 px-3.5 font-bold text-emerald-700 font-sans">Protected Savings Goal</td>
+                    <td className="py-2.5 px-3.5 text-right font-bold text-emerald-700">
+                      − {formatINR(metrics.savingsGoal)}
                     </td>
-                    <td className="py-2.5 px-3.5 text-right text-slate-300">
+                    <td className="py-2.5 px-3.5 text-right text-slate-600">
                       {Math.round((metrics.savingsGoal / metrics.monthlySalary) * 100)}%
                     </td>
-                    <td className="py-2.5 px-3.5 text-slate-400 font-sans">Deducted on Day 1 (Pay Yourself First)</td>
+                    <td className="py-2.5 px-3.5 text-slate-600 font-sans">Deducted on Day 1 (Pay Yourself First)</td>
                   </tr>
-                  <tr className="bg-slate-900/60 font-bold">
-                    <td className="py-2.5 px-3.5 text-indigo-300 font-sans">Total Flexible Spending Pool</td>
-                    <td className="py-2.5 px-3.5 text-right text-indigo-300 font-black">{formatINR(flexiblePool)}</td>
-                    <td className="py-2.5 px-3.5 text-right text-slate-300">
+                  <tr className="bg-[#FFF5F5] font-bold">
+                    <td className="py-2.5 px-3.5 text-[#B91C1C] font-sans">Total Flexible Spending Pool</td>
+                    <td className="py-2.5 px-3.5 text-right text-[#B91C1C] font-black">{formatINR(flexiblePool)}</td>
+                    <td className="py-2.5 px-3.5 text-right text-slate-600">
                       {Math.round((flexiblePool / metrics.monthlySalary) * 100)}%
                     </td>
-                    <td className="py-2.5 px-3.5 text-slate-400 font-sans">Available for lifestyle & daily expenses</td>
+                    <td className="py-2.5 px-3.5 text-slate-600 font-sans">Available for lifestyle & daily expenses</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-bold text-rose-300 font-sans">Flexible Spent to Date</td>
-                    <td className="py-2.5 px-3.5 text-right font-bold text-rose-300">
-                      - {formatINR(metrics.totalSpentThisCycle)}
+                    <td className="py-2.5 px-3.5 font-bold text-rose-700 font-sans">Flexible Spent to Date</td>
+                    <td className="py-2.5 px-3.5 text-right font-bold text-rose-700">
+                      − {formatINR(metrics.totalSpentThisCycle)}
                     </td>
-                    <td className="py-2.5 px-3.5 text-right text-slate-300">{metrics.spentPercent}%</td>
-                    <td className="py-2.5 px-3.5 text-slate-400 font-sans">Cumulative debits recorded in cycle</td>
+                    <td className="py-2.5 px-3.5 text-right text-slate-600">{metrics.spentPercent}%</td>
+                    <td className="py-2.5 px-3.5 text-slate-600 font-sans">Cumulative debits recorded in cycle</td>
                   </tr>
-                  <tr className="bg-slate-900/90 font-black">
-                    <td className="py-3 px-3.5 text-white font-sans">Remaining Discretionary Buffer</td>
-                    <td className="py-3 px-3.5 text-right text-emerald-400 text-sm font-black">
+                  <tr className="bg-[#FFE9E6]/60 font-black">
+                    <td className="py-3 px-3.5 text-slate-900 font-sans">Remaining Discretionary Buffer</td>
+                    <td className="py-3 px-3.5 text-right text-emerald-700 text-sm font-black">
                       {formatINR(metrics.flexibleMoney)}
                     </td>
-                    <td className="py-3 px-3.5 text-right text-emerald-300">{metrics.flexiblePercentRemaining}%</td>
-                    <td className="py-3 px-3.5 text-indigo-300 font-sans">
+                    <td className="py-3 px-3.5 text-right text-emerald-700">{metrics.flexiblePercentRemaining}%</td>
+                    <td className="py-3 px-3.5 text-[#B91C1C] font-sans">
                       Yields exactly <strong>{formatINR(metrics.safeDailySpend)}/day</strong>
                     </td>
                   </tr>
@@ -336,15 +333,15 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
 
           {/* Category Expenditure Table */}
           <div>
-            <h4 className="text-xs font-black text-white uppercase tracking-wider mb-2.5 flex items-center justify-between">
+            <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2.5 flex items-center justify-between">
               <span>2. Expenditure Distribution by Category</span>
-              <span className="text-[10px] font-medium text-slate-400 font-mono">
+              <span className="text-[10px] font-medium text-slate-500 font-mono">
                 {categoryBreakdown.length} Active Categories
               </span>
             </h4>
-            <div className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-950">
+            <div className="border border-[#F3D4D2] rounded-2xl overflow-hidden bg-white">
               <table className="w-full text-left">
-                <thead className="bg-slate-900 border-b border-slate-800 text-[10px] font-bold text-slate-400 uppercase">
+                <thead className="bg-[#FFF5F5] border-b border-[#F3D4D2] text-[10px] font-bold text-slate-600 uppercase">
                   <tr>
                     <th className="py-2.5 px-3.5">Category</th>
                     <th className="py-2.5 px-3.5 text-right">Amount Spent</th>
@@ -353,22 +350,22 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
                     <th className="py-2.5 px-3.5">Velocity Assessment</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70 font-mono">
+                <tbody className="divide-y divide-[#F3D4D2]/70 font-mono">
                   {categoryBreakdown.map((c) => (
-                    <tr key={c.category} className="hover:bg-slate-900/40">
-                      <td className="py-2.5 px-3.5 font-bold text-white font-sans">{c.category}</td>
-                      <td className="py-2.5 px-3.5 text-right font-black text-slate-200">{formatINR(c.amount)}</td>
-                      <td className="py-2.5 px-3.5 text-right text-slate-300">{c.percentage}%</td>
-                      <td className="py-2.5 px-3.5 text-right text-slate-400">{c.count} txns</td>
+                    <tr key={c.category} className="hover:bg-[#FFF5F5]/60">
+                      <td className="py-2.5 px-3.5 font-bold text-slate-900 font-sans">{c.category}</td>
+                      <td className="py-2.5 px-3.5 text-right font-black text-slate-800">{formatINR(c.amount)}</td>
+                      <td className="py-2.5 px-3.5 text-right text-slate-600">{c.percentage}%</td>
+                      <td className="py-2.5 px-3.5 text-right text-slate-500">{c.count} txns</td>
                       <td className="py-2.5 px-3.5 font-sans">
                         {c.percentage >= 35 ? (
-                          <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">
+                          <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider">
                             Primary Spend Driver
                           </span>
                         ) : c.percentage >= 15 ? (
-                          <span className="text-[10px] font-bold text-slate-300">Moderate Weight</span>
+                          <span className="text-[10px] font-bold text-slate-700">Moderate Weight</span>
                         ) : (
-                          <span className="text-[10px] text-slate-400">Within Budget</span>
+                          <span className="text-[10px] text-slate-500">Within Budget</span>
                         )}
                       </td>
                     </tr>
@@ -380,7 +377,7 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
 
           {/* Spending Leaks & Action Items */}
           <div>
-            <h4 className="text-xs font-black text-white uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+            <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
               <span>3. Detected Behavioral Spending Leaks & Remediation</span>
             </h4>
             {activeLeaks.length > 0 ? (
@@ -388,48 +385,48 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
                 {activeLeaks.map((leak) => (
                   <div
                     key={leak.id}
-                    className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 flex flex-col justify-between"
+                    className="p-3.5 rounded-2xl bg-[#FFF5F5] border border-[#F3D4D2] space-y-2 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-white">{leak.title}</span>
+                        <span className="text-xs font-bold text-slate-900">{leak.title}</span>
                         <span
                           className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
                             leak.severity === "high"
-                              ? "bg-rose-950 text-rose-300 border-rose-800"
-                              : "bg-amber-950 text-amber-300 border-amber-800"
+                              ? "bg-rose-50 text-rose-700 border-rose-200"
+                              : "bg-amber-50 text-amber-700 border-amber-200"
                           }`}
                         >
                           {leak.severity}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
                         {leak.description}
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-slate-800/80 text-[11px]">
-                      <span className="text-emerald-400 font-bold">Action: </span>
-                      <span className="text-slate-300">{leak.recommendation}</span>
+                    <div className="pt-2 border-t border-[#F3D4D2] text-[11px]">
+                      <span className="text-emerald-700 font-bold">Action: </span>
+                      <span className="text-slate-700">{leak.recommendation}</span>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-slate-400 text-center text-xs">
-                âœ… Zero critical spending leaks detected in this active cycle.
+              <div className="p-4 rounded-2xl bg-[#FFF5F5] border border-[#F3D4D2] text-slate-600 text-center text-xs">
+                ✅ Zero critical spending leaks detected in this active cycle.
               </div>
             )}
           </div>
 
           {/* Itemized Audit Trail */}
           <div>
-            <h4 className="text-xs font-black text-white uppercase tracking-wider mb-2.5 flex items-center justify-between">
+            <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2.5 flex items-center justify-between">
               <span>4. Verified Ledger Transactions ({recentTransactions.length} Items)</span>
-              <span className="text-[10px] text-slate-400 font-mono">Bank Reconciliation</span>
+              <span className="text-[10px] text-slate-500 font-mono">Bank Reconciliation</span>
             </h4>
-            <div className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-950">
+            <div className="border border-[#F3D4D2] rounded-2xl overflow-hidden bg-white">
               <table className="w-full text-left">
-                <thead className="bg-slate-900 border-b border-slate-800 text-[10px] font-bold text-slate-400 uppercase">
+                <thead className="bg-[#FFF5F5] border-b border-[#F3D4D2] text-[10px] font-bold text-slate-600 uppercase">
                   <tr>
                     <th className="py-2 px-3">Date</th>
                     <th className="py-2 px-3">Description / Merchant</th>
@@ -438,21 +435,21 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
                     <th className="py-2 px-3 text-right">Debit (INR)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+                <tbody className="divide-y divide-[#F3D4D2]/60 font-mono text-[11px]">
                   {recentTransactions.map((tx) => {
                     const dateFormatted = new Intl.DateTimeFormat("en-IN", {
                       day: "numeric",
                       month: "short",
                     }).format(new Date(tx.date));
                     return (
-                      <tr key={tx.id} className="hover:bg-slate-900/30">
-                        <td className="py-2 px-3 text-slate-400 whitespace-nowrap">{dateFormatted}</td>
-                        <td className="py-2 px-3 font-sans font-medium text-white truncate max-w-xs">
+                      <tr key={tx.id} className="hover:bg-[#FFF5F5]/50">
+                        <td className="py-2 px-3 text-slate-500 whitespace-nowrap">{dateFormatted}</td>
+                        <td className="py-2 px-3 font-sans font-medium text-slate-900 truncate max-w-xs">
                           {tx.merchant || tx.description}
                         </td>
-                        <td className="py-2 px-3 text-indigo-300 font-sans">{tx.category}</td>
-                        <td className="py-2 px-3 text-slate-400 font-sans">{tx.paymentMethod}</td>
-                        <td className="py-2 px-3 text-right font-bold text-rose-400">- {formatINR(tx.amount)}</td>
+                        <td className="py-2 px-3 text-[#B91C1C] font-sans font-medium">{tx.category}</td>
+                        <td className="py-2 px-3 text-slate-500 font-sans">{tx.paymentMethod}</td>
+                        <td className="py-2 px-3 text-right font-bold text-rose-700">− {formatINR(tx.amount)}</td>
                       </tr>
                     );
                   })}
@@ -462,8 +459,8 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
           </div>
 
           {/* Disclaimer & Footer */}
-          <div className="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-[10px] text-slate-400 font-mono gap-2">
-            <span>SpendWise â€¢ Salary-Cycle Budgeting</span>
+          <div className="pt-4 border-t border-[#F3D4D2] flex flex-col sm:flex-row items-center justify-between text-[10px] text-slate-500 font-mono gap-2">
+            <span>SpendWise • Salary-Cycle Budgeting</span>
             <span>All calculations strictly isolated to User ID: {data.profile.email}</span>
           </div>
         </div>
@@ -471,4 +468,3 @@ export function CycleReportModal({ isOpen, onClose, data }: CycleReportModalProp
     </div>
   );
 }
-

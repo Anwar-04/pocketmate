@@ -8,7 +8,7 @@ import { EditTransactionModal } from "@/components/transactions/EditTransactionM
 import { CsvDropzone } from "@/components/transactions/CsvDropzone";
 import { SmsImportModal } from "@/components/transactions/SmsImportModal";
 import { TransactionItem } from "@/types/transaction";
-import { Plus, ReceiptText, FileSpreadsheet, Zap } from "lucide-react";
+import { Plus, ReceiptText, FileSpreadsheet, Zap, AlertCircle } from "lucide-react";
 
 export default function TransactionsPage() {
   const [transactions, setTransactions] = useState<TransactionItem[]>([]);
@@ -68,52 +68,59 @@ export default function TransactionsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col text-slate-100">
+    <div className="min-h-screen bg-[#FFF5F5] flex flex-col text-slate-900">
       <Navbar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6 pb-24 md:pb-12">
         {/* Page Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#243041]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#F3D4D2]">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-teal-950/80 border border-teal-800/60 text-teal-400 shadow-[0_0_12px_rgba(13,148,136,0.2)]">
+              <div className="p-2 rounded-xl bg-[#FFE9E6] border border-[#F3D4D2] text-[#B91C1C]">
                 <ReceiptText className="h-5 w-5" />
               </div>
-              <h1 className="text-2xl font-black text-white tracking-tight">
+              <h1 className="text-2xl font-black text-slate-900 tracking-tight">
                 Transactions
               </h1>
             </div>
-            <p className="text-xs text-slate-400 font-medium mt-1">
+            <p className="text-xs text-slate-600 font-medium mt-1">
               {total} transactions recorded this cycle
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={() => setIsSmsOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 font-bold text-xs text-amber-300 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-bold text-xs text-[#C2410C] transition-all"
             >
-              <Zap className="h-4 w-4 text-amber-400" />
+              <Zap className="h-4 w-4 text-[#EA580C]" />
               <span>Quick Log / SMS</span>
             </button>
 
             <button
               onClick={() => setIsCsvOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#131922] hover:bg-[#1B2330] border border-[#243041] font-bold text-xs text-slate-300 transition-all shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#FFF0EE] border border-[#F3D4D2] font-bold text-xs text-slate-700 transition-all shadow-sm"
             >
-              <FileSpreadsheet className="h-4 w-4 text-emerald-400" />
+              <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
               <span>Import CSV</span>
             </button>
 
             <button
               onClick={() => setIsAddOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 font-bold text-xs text-white transition-all shadow-[0_0_15px_rgba(13,148,136,0.3)] border border-teal-500/30"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] font-bold text-xs text-white transition-all shadow-sm"
             >
               <Plus className="h-4 w-4" />
               <span>Add Expense</span>
             </button>
           </div>
         </div>
+
+        {error && (
+          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-rose-600 flex-shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
 
         {/* Transaction Table */}
         <TransactionTable
@@ -169,4 +176,3 @@ export default function TransactionsPage() {
     </div>
   );
 }
-

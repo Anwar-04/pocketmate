@@ -36,52 +36,51 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
   const simulatedPercentOfFlexible = metrics.flexibleMoney > 0 ? Math.round((simulatedPurchase / metrics.flexibleMoney) * 100) : 100;
 
   const isOverBudget = metrics.flexibleMoney <= 0;
-  const isHealthy = metrics.budgetStatus === "healthy";
   const isWatch = metrics.budgetStatus === "watch";
 
   const statusBadge = isOverBudget ? (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-950/80 text-rose-300 border border-rose-800/80 shadow-[0_0_12px_rgba(244,63,94,0.2)]">
-      <AlertTriangle className="h-3.5 w-3.5 text-rose-400" />
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+      <AlertTriangle className="h-3.5 w-3.5 text-rose-600" />
       Budget Deficit
     </span>
   ) : isWatch ? (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-950/80 text-amber-300 border border-amber-800/80 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
-      <Flame className="h-3.5 w-3.5 text-amber-400" />
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+      <Flame className="h-3.5 w-3.5 text-amber-600" />
       High Burn Pace
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-800/80">
-      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+      <span className="h-2 w-2 rounded-full bg-emerald-500" />
       On Track
     </span>
   );
 
   return (
-    <div className="relative overflow-hidden bg-[#131922] backdrop-blur-xl rounded-3xl border border-[#243041] shadow-2xl p-6 sm:p-8 transition-all hover:border-slate-600">
-      {/* Top Cyber Accent Strip */}
+    <div className="relative overflow-hidden bg-white rounded-3xl border border-[#F3D4D2] shadow-xl shadow-[#B91C1C]/5 p-6 sm:p-8 transition-all hover:border-[#E7B5B2]">
+      {/* Top Soft Coral Accent Strip */}
       <div
-        className={`absolute top-0 left-0 right-0 h-1 ${
+        className={`absolute top-0 left-0 right-0 h-1.5 ${
           isOverBudget
-            ? "bg-rose-500"
+            ? "bg-rose-600"
             : isWatch
             ? "bg-amber-500"
-            : "bg-gradient-to-r from-teal-500 via-teal-400 to-emerald-400"
+            : "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#FB923C]"
         }`}
       />
 
       {/* Top Banner Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#243041] pb-5 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F3D4D2] pb-5 mb-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300 bg-teal-950/60 px-2.5 py-0.5 rounded-md border border-teal-800/50">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#B91C1C] bg-[#FFE9E6] px-2.5 py-0.5 rounded-md border border-[#F3D4D2]">
               Current Cycle
             </span>
-            <span className="text-slate-600">â€¢</span>
-            <span className="text-xs text-slate-400 font-medium">
+            <span className="text-slate-300">•</span>
+            <span className="text-xs text-slate-500 font-medium">
               Daily Limit
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1.5">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1.5">
             Safe to spend today
           </h2>
         </div>
@@ -95,26 +94,26 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
             <span
               className={`text-5xl sm:text-6xl font-black tracking-tight tabular-nums ${
                 isOverBudget
-                  ? "text-rose-400 shadow-[0_0_25px_rgba(244,63,94,0.3)]"
+                  ? "text-rose-700"
                   : isWatch
-                  ? "text-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.3)]"
-                  : "text-white"
+                  ? "text-amber-700"
+                  : "text-slate-900"
               }`}
             >
               {formatINR(simulatedPurchase > 0 ? simulatedSafeDaily : baseSafeSpend)}
             </span>
-            <span className="text-sm sm:text-base font-bold text-slate-400">
+            <span className="text-sm sm:text-base font-bold text-slate-500">
               / day
             </span>
             {simulatedPurchase > 0 && (
-              <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-orange-50 text-[#C2410C] border border-orange-200 flex items-center gap-1">
                 <TrendingDown className="h-3 w-3" />
                 Simulated: -{formatINR(baseSafeSpend - simulatedSafeDaily)}/d
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm font-medium text-slate-400 mt-1">
-            Calculated over the next <strong className="text-slate-200">{cycle.daysUntilPayday} days</strong> until payday on {cycle.nextPaydayFormatted}.
+          <p className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+            Calculated over the next <strong className="text-slate-900">{cycle.daysUntilPayday} days</strong> until payday on {cycle.nextPaydayFormatted}.
           </p>
         </div>
 
@@ -124,26 +123,26 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
             onClick={() => setShowSimulator(!showSimulator)}
             className={`inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl transition-all border ${
               showSimulator
-                ? "bg-teal-600 text-white border-teal-500 shadow-[0_0_15px_rgba(13,148,136,0.3)]"
-                : "bg-[#1B2330] hover:bg-slate-700 text-slate-300 border-[#243041]"
+                ? "bg-[#B91C1C] text-white border-[#B91C1C] shadow-sm"
+                : "bg-[#FFF5F5] hover:bg-[#FFE9E6] text-slate-700 border-[#F3D4D2]"
             }`}
           >
-            <Sliders className="h-3.5 w-3.5 text-teal-400" />
+            <Sliders className={`h-3.5 w-3.5 ${showSimulator ? "text-white" : "text-[#B91C1C]"}`} />
             <span>{showSimulator ? "Close Simulator" : "What-If Simulator"}</span>
           </button>
 
           <button
             onClick={() => setExpanded(!expanded)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-white bg-[#1B2330] hover:bg-slate-700 px-3.5 py-2 rounded-xl transition-colors border border-[#243041]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 bg-[#FFF5F5] hover:bg-[#FFE9E6] px-3.5 py-2 rounded-xl transition-colors border border-[#F3D4D2]"
           >
-            <Info className="h-3.5 w-3.5 text-slate-400" />
+            <Info className="h-3.5 w-3.5 text-slate-500" />
             <span>{expanded ? "Hide Formula" : "View Formula"}</span>
             {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
 
           <Link
             href="/coach?q=Can%20I%20afford%20a%20%E2%82%B92,000%20purchase?"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 px-3.5 py-2 rounded-xl transition-all shadow-md shadow-teal-900/30 border border-teal-500/30"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] px-3.5 py-2 rounded-xl transition-all shadow-sm"
           >
             <span>Ask Coach</span>
           </Link>
@@ -152,18 +151,18 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
 
       {/* Interactive What-If Simulator Panel */}
       {showSimulator && (
-        <div className="mb-6 p-5 rounded-2xl bg-[#1B2330] border border-[#243041] space-y-4 animate-in fade-in-50 duration-200 shadow-inner">
+        <div className="mb-6 p-5 rounded-2xl bg-[#FFF5F5] border border-[#F3D4D2] space-y-4 animate-in fade-in-50 duration-200">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sliders className="h-4 w-4 text-teal-400" />
-              <span className="text-xs font-bold text-teal-200">
+              <Sliders className="h-4 w-4 text-[#B91C1C]" />
+              <span className="text-xs font-bold text-[#991B1B]">
                 Interactive Purchase Impact Simulator
               </span>
             </div>
             {simulatedPurchase > 0 && (
               <button
                 onClick={() => setSimulatedPurchase(0)}
-                className="text-[11px] font-bold text-slate-400 hover:text-white flex items-center gap-1"
+                className="text-[11px] font-bold text-slate-500 hover:text-[#B91C1C] flex items-center gap-1"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset
@@ -173,8 +172,8 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
 
           <div className="space-y-2">
             <div className="flex justify-between items-baseline text-xs">
-              <span className="text-slate-300">Test a purchase amount:</span>
-              <span className="text-lg font-black text-white font-mono">{formatINR(simulatedPurchase)}</span>
+              <span className="text-slate-600">Test a purchase amount:</span>
+              <span className="text-lg font-black text-slate-900 font-mono">{formatINR(simulatedPurchase)}</span>
             </div>
             <input
               type="range"
@@ -183,36 +182,36 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
               step={100}
               value={simulatedPurchase}
               onChange={(e) => setSimulatedPurchase(Number(e.target.value))}
-              className="w-full accent-teal-500 cursor-pointer h-2 bg-slate-800 rounded-lg"
+              className="w-full accent-[#B91C1C] cursor-pointer h-2 bg-[#FADBD8] rounded-lg"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 font-mono">
-              <span>â‚¹0</span>
-              <span>â‚¹2,500</span>
-              <span>â‚¹5,000+</span>
+            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+              <span>₹0</span>
+              <span>₹2,500</span>
+              <span>₹5,000+</span>
             </div>
           </div>
 
           {simulatedPurchase > 0 && (
-            <div className="pt-2 border-t border-[#243041] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="pt-2 border-t border-[#F3D4D2] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div>
-                <span className="text-slate-300">Remaining Flexible: </span>
-                <span className={`font-bold font-mono ${isSimulatedDeficit ? "text-rose-400" : "text-white"}`}>
+                <span className="text-slate-600">Remaining Flexible: </span>
+                <span className={`font-bold font-mono ${isSimulatedDeficit ? "text-rose-700" : "text-slate-900"}`}>
                   {formatINR(simulatedRemaining)}
                 </span>
-                <span className="text-slate-400 ml-2">({simulatedPercentOfFlexible}% of buffer consumed)</span>
+                <span className="text-slate-500 ml-2">({simulatedPercentOfFlexible}% of buffer consumed)</span>
               </div>
 
               <div>
                 {isSimulatedDeficit ? (
-                  <span className="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 font-bold border border-rose-800 text-[11px]">
+                  <span className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold border border-rose-200 text-[11px]">
                     Deficit: Will cut into savings!
                   </span>
                 ) : simulatedPercentOfFlexible > 20 ? (
-                  <span className="px-2.5 py-1 rounded-lg bg-amber-950 text-amber-300 font-bold border border-amber-800 text-[11px]">
+                  <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-bold border border-amber-200 text-[11px]">
                     Caution: Daily spend drops to {formatINR(simulatedSafeDaily)}/d
                   </span>
                 ) : (
-                  <span className="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 font-bold border border-emerald-800 text-[11px]">
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 text-[11px]">
                     Comfortably Affordable ({formatINR(simulatedSafeDaily)}/d remains)
                   </span>
                 )}
@@ -223,62 +222,62 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
       )}
 
       {/* Quick Summary Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#243041] text-xs">
-        <div className="bg-[#1B2330] p-3.5 rounded-2xl border border-[#243041]">
-          <span className="text-slate-400 font-medium block text-[11px]">Flexible Pool</span>
-          <span className="text-white font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.flexibleMoney)}</span>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#F3D4D2] text-xs">
+        <div className="bg-[#FFF5F5] p-3.5 rounded-2xl border border-[#F3D4D2]">
+          <span className="text-slate-500 font-medium block text-[11px]">Flexible Pool</span>
+          <span className="text-slate-900 font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.flexibleMoney)}</span>
         </div>
-        <div className="bg-[#1B2330] p-3.5 rounded-2xl border border-[#243041]">
-          <span className="text-slate-400 font-medium block text-[11px]">Daily Burn Pace</span>
-          <span className="text-amber-400 font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.burnRatePerDay)}/d</span>
+        <div className="bg-[#FFF5F5] p-3.5 rounded-2xl border border-[#F3D4D2]">
+          <span className="text-slate-500 font-medium block text-[11px]">Daily Burn Pace</span>
+          <span className="text-[#EA580C] font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.burnRatePerDay)}/d</span>
         </div>
-        <div className="bg-[#1B2330] p-3.5 rounded-2xl border border-[#243041]">
-          <span className="text-slate-400 font-medium block text-[11px]">Upcoming Bills</span>
-          <span className="text-slate-300 font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.upcomingEssentials)}</span>
+        <div className="bg-[#FFF5F5] p-3.5 rounded-2xl border border-[#F3D4D2]">
+          <span className="text-slate-500 font-medium block text-[11px]">Upcoming Bills</span>
+          <span className="text-slate-800 font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.upcomingEssentials)}</span>
         </div>
-        <div className="bg-emerald-950/40 p-3.5 rounded-2xl border border-emerald-900/50">
-          <span className="text-emerald-400 font-semibold block text-[11px]">Protected Savings</span>
-          <span className="text-emerald-300 font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.savingsGoal)}</span>
+        <div className="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+          <span className="text-emerald-700 font-semibold block text-[11px]">Protected Savings</span>
+          <span className="text-emerald-800 font-black text-sm tabular-nums mt-0.5 block">{formatINR(metrics.savingsGoal)}</span>
         </div>
       </div>
 
       {/* Expandable Transparent Calculation Drawer */}
       {expanded && (
-        <div className="mt-6 bg-[var(--background)] rounded-2xl p-5 border border-[#243041] space-y-4 animate-in fade-in-50 duration-200">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-300">
-            <span className="uppercase tracking-wider text-[11px] text-slate-400">
+        <div className="mt-6 bg-[#FFF5F5] rounded-2xl p-5 border border-[#F3D4D2] space-y-4 animate-in fade-in-50 duration-200">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+            <span className="uppercase tracking-wider text-[11px] text-slate-500">
               Calculation Breakdown
             </span>
-            <span className="text-emerald-400 flex items-center gap-1 font-semibold">
+            <span className="text-emerald-700 flex items-center gap-1 font-semibold">
               <ShieldCheck className="h-3.5 w-3.5" />
               Exact Balance
             </span>
           </div>
 
-          <div className="bg-[#131922] rounded-xl p-4 border border-[#243041] space-y-2.5 text-xs font-mono text-slate-300">
+          <div className="bg-white rounded-xl p-4 border border-[#F3D4D2] space-y-2.5 text-xs font-mono text-slate-700">
             <div className="flex justify-between py-0.5">
               <span>1. Monthly Net Salary:</span>
-              <span className="font-bold text-white">{formatINR(metrics.monthlySalary)}</span>
+              <span className="font-bold text-slate-900">{formatINR(metrics.monthlySalary)}</span>
             </div>
-            <div className="flex justify-between py-0.5 text-rose-400">
+            <div className="flex justify-between py-0.5 text-rose-700">
               <span>2. Deduct Spent So Far:</span>
-              <span className="font-bold">âˆ’ {formatINR(metrics.totalSpentThisCycle)}</span>
+              <span className="font-bold">− {formatINR(metrics.totalSpentThisCycle)}</span>
             </div>
-            <div className="flex justify-between py-0.5 text-amber-400">
+            <div className="flex justify-between py-0.5 text-amber-700">
               <span>3. Deduct Committed Essentials:</span>
-              <span className="font-bold">âˆ’ {formatINR(metrics.upcomingEssentials)}</span>
+              <span className="font-bold">− {formatINR(metrics.upcomingEssentials)}</span>
             </div>
-            <div className="flex justify-between py-0.5 text-emerald-400">
+            <div className="flex justify-between py-0.5 text-emerald-700">
               <span>4. Deduct Monthly Savings Goal:</span>
-              <span className="font-bold">âˆ’ {formatINR(metrics.savingsGoal)}</span>
+              <span className="font-bold">− {formatINR(metrics.savingsGoal)}</span>
             </div>
-            <div className="pt-2 border-t border-dashed border-[#243041] flex justify-between font-bold text-white">
+            <div className="pt-2 border-t border-dashed border-[#F3D4D2] flex justify-between font-bold text-slate-900">
               <span>= Spendable Cash Left:</span>
-              <span className="text-teal-400">{formatINR(metrics.flexibleMoney)}</span>
+              <span className="text-[#B91C1C]">{formatINR(metrics.flexibleMoney)}</span>
             </div>
-            <div className="pt-1 flex justify-between font-bold text-white text-sm">
-              <span>Ã· Days Until Payday ({cycle.daysUntilPayday} days):</span>
-              <span className="text-emerald-400">{formatINR(metrics.safeDailySpend)} / day</span>
+            <div className="pt-1 flex justify-between font-bold text-slate-900 text-sm">
+              <span>÷ Days Until Payday ({cycle.daysUntilPayday} days):</span>
+              <span className="text-emerald-700">{formatINR(metrics.safeDailySpend)} / day</span>
             </div>
           </div>
 
@@ -290,4 +289,3 @@ export function HeroSafeSpendCard({ metrics, cycle }: HeroSafeSpendCardProps) {
     </div>
   );
 }
-

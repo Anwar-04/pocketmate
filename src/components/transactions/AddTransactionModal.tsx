@@ -75,22 +75,22 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="bg-[#131922] w-full max-w-lg rounded-3xl border border-[#243041] shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="bg-white w-full max-w-lg rounded-3xl border border-[#F3D4D2] shadow-2xl overflow-hidden text-slate-900">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#243041] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#F3D4D2] bg-[#FFF5F5] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-teal-950 text-teal-400 flex items-center justify-center border border-teal-800/60">
+            <div className="h-8 w-8 rounded-xl bg-[#FFE9E6] text-[#B91C1C] flex items-center justify-center border border-[#F3D4D2]">
               <Plus className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Add New Expense</h3>
-              <p className="text-xs text-slate-400">Updates your safe daily spend immediately</p>
+              <h3 className="text-base font-bold text-slate-900">Add New Expense</h3>
+              <p className="text-xs text-slate-600">Updates your safe daily spend immediately</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#1B2330] transition-colors"
+            className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-[#FFE9E6] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -99,18 +99,18 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-300 text-xs">
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-              Amount (â‚¹) *
+            <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+              Amount (₹) *
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">
-                â‚¹
+                ₹
               </span>
               <input
                 type="number"
@@ -120,13 +120,13 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
                 placeholder="0"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C] font-mono"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
               Description *
             </label>
             <input
@@ -135,19 +135,19 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
               placeholder="e.g. Swiggy biryani dinner, Uber to office, Blinkit milk"
               value={description}
               onChange={(e) => handleDescriptionChange(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as Category)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
               >
                 {ALL_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -158,13 +158,13 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Payment Method
               </label>
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
               >
                 {PAYMENT_METHODS.map((pm) => (
                   <option key={pm} value={pm}>
@@ -177,7 +177,7 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Merchant / Store
               </label>
               <input
@@ -185,12 +185,12 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
                 placeholder="e.g. Swiggy, Uber"
                 value={merchant}
                 onChange={(e) => setMerchant(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Expense Date
               </label>
               <input
@@ -198,20 +198,20 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#243041] bg-[var(--background)] text-sm text-white focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
+                className="w-full px-3 py-2 rounded-xl border border-[#F3D4D2] bg-[#FFF5F5] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C] font-mono"
               />
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[var(--background)] border border-[#243041] flex items-center gap-3">
+          <div className="p-3.5 rounded-xl bg-[#FFF5F5] border border-[#F3D4D2] flex items-center gap-3">
             <input
               type="checkbox"
               id="isEssential"
               checked={isEssential}
               onChange={(e) => setIsEssential(e.target.checked)}
-              className="h-4 w-4 rounded accent-teal-500"
+              className="h-4 w-4 rounded accent-[#B91C1C]"
             />
-            <label htmlFor="isEssential" className="text-xs text-slate-300 font-medium cursor-pointer">
+            <label htmlFor="isEssential" className="text-xs text-slate-700 font-medium cursor-pointer">
               Committed essential bill (e.g. Rent, EMIs, Broadband)
             </label>
           </div>
@@ -220,14 +220,14 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-[#1B2330] transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-[#FFF0EE] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-xs font-bold text-white shadow-[0_0_15px_rgba(13,148,136,0.3)] disabled:opacity-50 flex items-center gap-1.5 border border-teal-500/30"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] text-xs font-bold text-white shadow-sm disabled:opacity-50 flex items-center gap-1.5"
             >
               {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>Save Expense</span>
@@ -238,4 +238,3 @@ export function AddTransactionModal({ isOpen, onClose, onSuccess }: AddTransacti
     </div>
   );
 }
-

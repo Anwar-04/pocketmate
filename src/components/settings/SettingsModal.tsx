@@ -13,7 +13,6 @@ import {
   AlertCircle,
   Loader2,
   User,
-  ShieldCheck,
 } from "lucide-react";
 
 interface SettingsModalProps {
@@ -108,26 +107,26 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="bg-[#131922] w-full max-w-lg rounded-3xl border border-[#243041] shadow-2xl overflow-hidden flex flex-col text-slate-100 max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="bg-white w-full max-w-lg rounded-3xl border border-[#F3D4D2] shadow-2xl overflow-hidden flex flex-col text-slate-900 max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#243041] flex items-center justify-between bg-[var(--background)]/80">
+        <div className="px-6 py-4 border-b border-[#F3D4D2] flex items-center justify-between bg-[#FFF5F5]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-teal-950 text-teal-400 border border-teal-800/60 shadow-[0_0_12px_rgba(13,148,136,0.2)]">
+            <div className="p-2 rounded-xl bg-[#FFE9E6] text-[#B91C1C] border border-[#F3D4D2]">
               <Settings className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white tracking-tight">
+              <h3 className="text-base font-bold text-slate-900 tracking-tight">
                 Salary & Cycle Configuration
               </h3>
-              <p className="text-xs text-slate-400 font-medium">
+              <p className="text-xs text-slate-600 font-medium">
                 Adjust income, payday boundaries & financial commitments
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#1B2330] transition-colors"
+            className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-[#FFE9E6] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -136,28 +135,28 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
         {/* Form Body */}
         {loading ? (
           <div className="p-12 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="h-7 w-7 animate-spin text-teal-500" />
-            <p className="text-xs font-semibold text-slate-400">Loading your settings...</p>
+            <Loader2 className="h-7 w-7 animate-spin text-[#B91C1C]" />
+            <p className="text-xs font-semibold text-slate-600">Loading your settings...</p>
           </div>
         ) : (
           <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4 text-xs">
             {error && (
-              <div className="p-3.5 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-300 text-xs flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5 text-rose-400" />
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5 text-rose-600" />
                 <span>{error}</span>
               </div>
             )}
 
             {success && (
-              <div className="p-3.5 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-300 text-xs flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-400" />
+              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
                 <span>Settings updated!</span>
               </div>
             )}
 
             {/* Full Name */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Full Name
               </label>
               <div className="relative">
@@ -168,15 +167,15 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Full Name"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-[var(--background)] border border-[#243041] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-teal-500 font-medium"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-[#FFF5F5] border border-[#F3D4D2] rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B91C1C] font-medium"
                 />
               </div>
             </div>
 
             {/* Monthly Take-Home Salary */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                Monthly Net Take-Home Salary (â‚¹)
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                Monthly Net Take-Home Salary (₹)
               </label>
               <div className="relative">
                 <Wallet className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -187,17 +186,17 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
                   step={500}
                   value={monthlySalary}
                   onChange={(e) => setMonthlySalary(Number(e.target.value))}
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-[var(--background)] border border-[#243041] rounded-xl text-xs font-mono font-bold text-white focus:outline-none focus:ring-1 focus:ring-teal-500"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-[#FFF5F5] border border-[#F3D4D2] rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                 />
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-[10px] text-slate-500 mt-1">
                 Your credited amount after tax, PF, and statutory deductions.
               </p>
             </div>
 
             {/* Salary Credit Day */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
                 Monthly Payday (Salary Credit Date)
               </label>
               <div className="relative">
@@ -205,7 +204,7 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
                 <select
                   value={salaryDate}
                   onChange={(e) => setSalaryDate(Number(e.target.value))}
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-[var(--background)] border border-[#243041] rounded-xl text-xs font-mono font-bold text-white focus:outline-none focus:ring-1 focus:ring-teal-500"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-[#FFF5F5] border border-[#F3D4D2] rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                 >
                   {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                     <option key={d} value={d}>
@@ -214,7 +213,7 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
                   ))}
                 </select>
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-[10px] text-slate-500 mt-1">
                 Your salary cycle resets and recalculates from this calendar day.
               </p>
             </div>
@@ -222,80 +221,80 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {/* Committed Fixed Essentials */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                  Fixed Essentials (â‚¹)
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                  Fixed Essentials (₹)
                 </label>
                 <div className="relative">
-                  <CalendarCheck className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-amber-400" />
+                  <CalendarCheck className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-amber-600" />
                   <input
                     type="number"
                     min={0}
                     step={500}
                     value={upcomingEssentials}
                     onChange={(e) => setUpcomingEssentials(Number(e.target.value))}
-                    className="w-full pl-9 pr-2.5 py-2 bg-[var(--background)] border border-[#243041] rounded-xl text-xs font-mono font-bold text-white focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    className="w-full pl-9 pr-2.5 py-2 bg-[#FFF5F5] border border-[#F3D4D2] rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                   />
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1">Rent, EMIs & Bills</p>
+                <p className="text-[10px] text-slate-500 mt-1">Rent, EMIs & Bills</p>
               </div>
 
               {/* Day-1 Protected Savings Goal */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                  Savings Goal (â‚¹)
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                  Savings Goal (₹)
                 </label>
                 <div className="relative">
-                  <PiggyBank className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400" />
+                  <PiggyBank className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600" />
                   <input
                     type="number"
                     min={0}
                     step={500}
                     value={monthlySavingsGoal}
                     onChange={(e) => setMonthlySavingsGoal(Number(e.target.value))}
-                    className="w-full pl-9 pr-2.5 py-2 bg-[var(--background)] border border-[#243041] rounded-xl text-xs font-mono font-bold text-white focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    className="w-full pl-9 pr-2.5 py-2 bg-[#FFF5F5] border border-[#F3D4D2] rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B91C1C]"
                   />
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1">Protected upfront on Day 1</p>
+                <p className="text-[10px] text-slate-500 mt-1">Protected upfront on Day 1</p>
               </div>
             </div>
 
             {/* Live Formula Preview Box */}
-            <div className="mt-2 p-4 rounded-2xl bg-[var(--background)] border border-[#243041] space-y-2">
+            <div className="mt-2 p-4 rounded-2xl bg-[#FFF5F5] border border-[#F3D4D2] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-teal-300 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#B91C1C] uppercase tracking-wider">
                   Updated Spendable Budget
                 </span>
                 <span
                   className={`font-mono text-sm font-black ${
-                    isBudgetValid ? "text-emerald-400" : "text-rose-400"
+                    isBudgetValid ? "text-emerald-700" : "text-rose-700"
                   }`}
                 >
                   {formatINR(calculatedFlexible)}
                 </span>
               </div>
-              <div className="text-[10px] text-slate-400 font-mono leading-relaxed">
-                â‚¹{monthlySalary.toLocaleString("en-IN")} (Salary) âˆ’ â‚¹{upcomingEssentials.toLocaleString("en-IN")} (Essentials) âˆ’ â‚¹{monthlySavingsGoal.toLocaleString("en-IN")} (Savings)
+              <div className="text-[10px] text-slate-600 font-mono leading-relaxed">
+                ₹{monthlySalary.toLocaleString("en-IN")} (Salary) − ₹{upcomingEssentials.toLocaleString("en-IN")} (Essentials) − ₹{monthlySavingsGoal.toLocaleString("en-IN")} (Savings)
               </div>
               {!isBudgetValid && (
-                <div className="text-[10px] text-rose-300 font-bold pt-1">
-                  âš ï¸ Deficit Warning: Fixed expenses and savings exceed your monthly salary.
+                <div className="text-[10px] text-rose-700 font-bold pt-1">
+                  ⚠️ Deficit Warning: Fixed expenses and savings exceed your monthly salary.
                 </div>
               )}
             </div>
 
             {/* Actions */}
-            <div className="pt-3 border-t border-[#243041] flex items-center justify-end gap-2.5">
+            <div className="pt-3 border-t border-[#F3D4D2] flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-slate-400 hover:text-white font-semibold text-xs"
+                className="px-4 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-[#FFF0EE] font-semibold text-xs"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || !isBudgetValid}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-xs shadow-md shadow-teal-900/30 disabled:opacity-50 flex items-center gap-1.5 transition-all border border-teal-500/30"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B91C1C] to-[#EA580C] hover:from-[#991B1B] hover:to-[#C2410C] text-white font-bold text-xs shadow-sm disabled:opacity-50 flex items-center gap-1.5 transition-all"
               >
                 {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>{saving ? "Saving..." : "Save Changes"}</span>
@@ -307,4 +306,3 @@ export function SettingsModal({ isOpen, onClose, onSuccess }: SettingsModalProps
     </div>
   );
 }
-

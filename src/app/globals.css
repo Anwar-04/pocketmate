@@ -4,34 +4,34 @@
 
 @layer base {
   :root {
-    /* Soft Coral palette */
-    --background: 0 100% 97%; /* #FFF5F5 */
-    --foreground: 215 14% 25%; /* #1F2937 */
+    /* Soft Coral light palette */
+    --background: 0 100% 98%; /* #FFF5F5 */
+    --foreground: 215 28% 17%; /* #1F2937 */
 
-    --card: 0 100% 97%;
-    --card-foreground: 215 14% 25%;
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 215 28% 17%; /* #1F2937 */
 
-    --popover: 0 100% 97%;
-    --popover-foreground: 215 14% 25%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
 
-    --primary: 0 71% 38%; /* #B91C1C */
+    --primary: 0 74% 42%; /* #B91C1C */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 24 94% 62%; /* #FB923C */
-    --secondary-foreground: 215 14% 25%;
+    --secondary: 25 95% 61%; /* #FB923C */
+    --secondary-foreground: 215 28% 17%;
 
-    --muted: 0 100% 97%;
-    --muted-foreground: 215 14% 25%;
+    --muted: 6 100% 96%; /* #FFF0EE */
+    --muted-foreground: 220 9% 46%; /* #6B7280 */
 
-    --accent: 0 71% 38%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 6 93% 95%; /* #FFE9E6 */
+    --accent-foreground: 0 74% 38%;
 
-    --destructive: 0 71% 38%;
+    --destructive: 0 74% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
-    --ring: 0 71% 38%;
+    --border: 4 58% 89%; /* #F3D4D2 */
+    --input: 4 52% 86%;
+    --ring: 0 74% 42%;
 
     --radius: 1rem;
   }
@@ -42,32 +42,34 @@
     @apply border-border;
   }
   body {
-    @apply bg-[hsl(var(--background))] text-slate-100 antialiased;
+    background-color: #FFF5F5;
+    color: #1F2937;
+    @apply antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
-/* Custom Dark Scrollbar */
+/* Custom Soft Coral Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: #FFF5F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #243041;
+  background: #F5C2BE;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #E59892;
 }
 
 /* Print / PDF Styles for Executive Reports */
 @media print {
   body {
-    background: var(--background) !important;
-    color: #f8fafc !important;
+    background: #FFFFFF !important;
+    color: #1F2937 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -89,4 +91,3 @@
     size: A4 portrait;
   }
 }
-
