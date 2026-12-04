@@ -13,3 +13,15 @@ export function createClient() {
   }
   return createBrowserClient(supabaseUrl, supabaseAnonKey);
 }
+
+/**
+ * Creates a browser-side Supabase client from runtime-fetched public config.
+ */
+export function createClientFromConfig(supabaseUrl: string, supabaseAnonKey: string) {
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error(
+      "Supabase authentication is not configured. Please set valid NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY environment variables."
+    );
+  }
+  return createBrowserClient(supabaseUrl, supabaseAnonKey);
+}

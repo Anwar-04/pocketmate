@@ -3,7 +3,7 @@
 import { useState, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { createClient } from "@/lib/auth/supabase-client";
+import { createClient, createClientFromConfig } from "@/lib/auth/supabase-client";
 import { ArrowRight, Lock, Mail, User, AlertCircle, Loader2 } from "lucide-react";
 
 function LoginForm() {
@@ -26,7 +26,20 @@ function LoginForm() {
     setGoogleLoading(true);
     setErrorMessage(null);
     try {
-      const supabase = createClient();
+      let supabase;
+      try {
+        supabase = createClient();
+      } catch {
+        const cfgRes = await fetch("/api/auth/config");
+        const cfgJson = await cfgRes.json();
+        if (!cfgRes.ok || !cfgJson.success) {
+          throw new Error(
+            cfgJson.error ||
+              "Supabase authentication is not configured. Please set valid NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY environment variables."
+          );
+        }
+        supabase = createClientFromConfig(cfgJson.supabaseUrl, cfgJson.supabaseAnonKey);
+      }
       const redirectTo = `${window.location.origin}/auth/callback`;
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
